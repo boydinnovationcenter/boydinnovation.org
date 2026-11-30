@@ -736,3 +736,10 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 
 - **Event Guide, parking list:** removed the "**Free Parking** at 2221 Devine St. Lot (~2.5 blocks) or along Saluda Ave. in the Wales Garden neighborhood starting at the 600 block." item. This no longer matches the live page. File: [event-guide.yaml](src/content/event-guide.yaml).
 - **Open:** the parking map image still marks the 2221 Devine St. lot and the free parking on Saluda Ave. Its alt text describes the image as it is. Replace the map, or keep it?
+
+## Terms & Conditions page restored (2026-11-30, post-launch)
+
+- **Problem:** /terms-and-conditions returned a 404 after launch. It wasn't in the Squarespace sitemap, so the migration's URL list missed it. The Squarespace site is gone and the Wayback Machine has no copy.
+- **Fix:** rebuilt from text Kennedy supplied. It's in [terms-and-conditions.md](src/content/legal/terms-and-conditions.md) and laid out like a blog post: a navy column with one `<h1>` and a `<h2>` per section.
+- **Formatting:** the supplied text ran "referenced herein.BIC may modify…" together, so it's split into two paragraphs. Everything else is word for word, including the missing period after "other work areas" in Guest Policy and the two sections both titled "Use of Premises".
+- **Open:** the browser-tab title ("Terms & Conditions | Boyd Innovation") and the meta description (the first sentence, shortened) are new, because the live versions couldn't be recovered. The footer doesn't link to the page; whether it did on Squarespace is unknown.

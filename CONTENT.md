@@ -283,6 +283,10 @@ Each of these pages has one content file in `src/content/`:
 
 The Apply buttons on Deep Dive and Carolina Ventures open HubSpot pop-up forms. `hubspotCta` names which one (`programInterest`, `eventSpaceInquiry` or `carolinaVenturesApplication`). The pop-ups themselves are edited in HubSpot.
 
+## Terms & Conditions
+
+The text of /terms-and-conditions is in **`src/content/legal/terms-and-conditions.md`**. Each paragraph is separated by a blank line, and each section title starts with `## `. The lines between the `---` marks at the top hold the page headline, the browser-tab title and the search-result snippet.
+
 ## Site-wide details
 
 The navigation menu, footer links, address, phone number and social media links are in **`src/config/site.ts`**. Edit the text between the quotation marks and leave the rest alone.

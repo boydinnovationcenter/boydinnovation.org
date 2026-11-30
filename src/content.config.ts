@@ -699,6 +699,23 @@ const links = defineCollection({
 		}),
 });
 
+/**
+ * Legal pages written in Markdown (e.g. Terms & Conditions). One file per page in
+ * src/content/legal/; the file name is the URL (/terms-and-conditions).
+ * See CONTENT.md ("Terms & Conditions").
+ */
+const legal = defineCollection({
+	loader: glob({ pattern: '*.md', base: './src/content/legal' }),
+	schema: z.object({
+		/** Page headline. */
+		title: z.string(),
+		/** Browser-tab/search title. " | Boyd Innovation" is added. */
+		seoTitle: z.string(),
+		/** Search-result snippet. */
+		description: z.string(),
+	}),
+});
+
 export const collections = {
 	home,
 	programs,
@@ -720,4 +737,5 @@ export const collections = {
 	carolinaVentures,
 	eventGuide,
 	links,
+	legal,
 };
