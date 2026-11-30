@@ -283,9 +283,9 @@ Each of these pages has one content file in `src/content/`:
 
 The Apply buttons on Deep Dive and Carolina Ventures open HubSpot pop-up forms. `hubspotCta` names which one (`programInterest`, `eventSpaceInquiry` or `carolinaVenturesApplication`). The pop-ups themselves are edited in HubSpot.
 
-## Terms & Conditions
+## Terms & Conditions and Privacy Policy
 
-The text of /terms-and-conditions is in **`src/content/legal/terms-and-conditions.md`**. Each paragraph is separated by a blank line, and each section title starts with `## `. The lines between the `---` marks at the top hold the page headline, the browser-tab title and the search-result snippet.
+The text of /terms-and-conditions is in **`src/content/legal/terms-and-conditions.md`**, and /privacy is in **`src/content/legal/privacy.md`**. A line starting with `- ` is a bullet point. When you change the privacy policy, update its "Last updated" date too. Each paragraph is separated by a blank line, and each section title starts with `## `. The lines between the `---` marks at the top hold the page headline, the browser-tab title and the search-result snippet.
 
 ## Site-wide details
 

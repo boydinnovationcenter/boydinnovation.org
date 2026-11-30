@@ -744,3 +744,10 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 - **Formatting:** the supplied text ran "referenced herein.BIC may modify…" together, so it's split into two paragraphs. Everything else is word for word, including the missing period after "other work areas" in Guest Policy and the two sections both titled "Use of Premises".
 - **Open:** the browser-tab title ("Terms & Conditions | Boyd Innovation") and the meta description (the first sentence, shortened) are new, because the live versions couldn't be recovered. The footer doesn't link to the page; whether it did on Squarespace is unknown.
 - **Redirect:** /rules-and-regulations (also a 404 after launch) now 301s to /terms-and-conditions, at Kennedy's request.
+
+## Privacy Policy page restored (2026-11-30, post-launch)
+
+- **Problem:** /privacy returned a 404 after launch. Like the terms page, it wasn't in the Squarespace sitemap.
+- **Fix:** rebuilt from text Kennedy supplied, in [privacy.md](src/content/legal/privacy.md). It shares one page template with Terms & Conditions ([[legal].astro](src/pages/[legal].astro)).
+- **Formatting:** the lines under "We collect the following…", "We collect information through:", "We use your information to:" and "You may contact us at any time to:" are bullet lists, and the two community@ addresses link to email. The wording is unchanged, including the unmatched opening quote before "we may contact you" in SMS Communications.
+- **Open:** the tab title "Privacy Policy | Boyd Innovation" and the meta description (the "Who we are" opening) are new, because the live versions couldn't be recovered.

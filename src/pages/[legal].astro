@@ -1,28 +1,39 @@
 ---
-/** Terms & Conditions (/terms-and-conditions). Content: src/content/legal/terms-and-conditions.md. */
-import { getEntry, render } from 'astro:content';
+/**
+ * Legal pages: /terms-and-conditions, /privacy. One Markdown file per page in
+ * src/content/legal/; the file name is the URL.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { site } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const entry = await getEntry('legal', 'terms-and-conditions');
-if (!entry) throw new Error('Missing content: src/content/legal/terms-and-conditions.md');
-const { data } = entry;
-const { Content } = await render(entry);
+export const getStaticPaths = (async () => {
+	const pages = await getCollection('legal');
+	return pages.map((page) => ({ params: { legal: page.id }, props: { page } }));
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: CollectionEntry<'legal'> };
+const { data } = page;
+const { Content } = await render(page);
+const url = `${site.url}/${page.id}`;
+// Sized so the longest word in the headline never breaks mid-word on phones.
+const longestWord = Math.max(...data.title.split(/\s+/).map((w) => w.length));
 
 const structuredData = {
 	'@context': 'https://schema.org',
 	'@type': 'BreadcrumbList',
 	itemListElement: [
 		{ '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-		{ '@type': 'ListItem', position: 2, name: data.title, item: `${site.url}/terms-and-conditions` },
+		{ '@type': 'ListItem', position: 2, name: data.seoTitle, item: url },
 	],
 };
 ---
 
 <BaseLayout title={`${data.seoTitle} | Boyd Innovation`} description={data.description} ogImage={`${site.url}/og/boyd-innovation-logo.png`}>
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-	<article class="legal">
-		<h1>{data.title}</h1>
+	<article class="legal" style={`--longest-word: ${longestWord}`}>
+		<header class="legal__header"><h1>{data.title}</h1></header>
 		<div class="legal__body prose">
 			<Content />
 		</div>
@@ -36,23 +47,23 @@ const structuredData = {
 		background: var(--color-navy-deep);
 		color: var(--color-text-on-dark);
 	}
-	h1,
+	.legal__header,
 	.legal__body {
 		width: min(100%, 62.125rem);
 		margin-inline: auto;
+		container-type: inline-size;
 	}
 	@media (min-width: 48rem) {
-		h1,
+		.legal__header,
 		.legal__body {
 			width: min(69vw, 62.125rem);
 		}
 	}
 	h1 {
-		font-size: var(--text-hero);
+		font-size: min(var(--text-hero), 100cqi / (var(--longest-word) * 0.6));
 		font-weight: 500;
 		line-height: 1.3;
 		text-align: center;
-		overflow-wrap: anywhere;
 	}
 	.legal__body {
 		margin-top: 1.25rem;
