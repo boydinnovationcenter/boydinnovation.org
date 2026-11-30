@@ -743,3 +743,4 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 - **Fix:** rebuilt from text Kennedy supplied. It's in [terms-and-conditions.md](src/content/legal/terms-and-conditions.md) and laid out like a blog post: a navy column with one `<h1>` and a `<h2>` per section.
 - **Formatting:** the supplied text ran "referenced herein.BIC may modify…" together, so it's split into two paragraphs. Everything else is word for word, including the missing period after "other work areas" in Guest Policy and the two sections both titled "Use of Premises".
 - **Open:** the browser-tab title ("Terms & Conditions | Boyd Innovation") and the meta description (the first sentence, shortened) are new, because the live versions couldn't be recovered. The footer doesn't link to the page; whether it did on Squarespace is unknown.
+- **Redirect:** /rules-and-regulations (also a 404 after launch) now 301s to /terms-and-conditions, at Kennedy's request.
