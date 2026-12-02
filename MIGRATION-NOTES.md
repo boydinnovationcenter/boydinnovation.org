@@ -751,3 +751,7 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 - **Fix:** rebuilt from text Kennedy supplied, in [privacy.md](src/content/legal/privacy.md). It shares one page template with Terms & Conditions ([[legal].astro](src/pages/[legal].astro)).
 - **Formatting:** the lines under "We collect the following…", "We collect information through:", "We use your information to:" and "You may contact us at any time to:" are bullet lists, and the two community@ addresses link to email. The wording is unchanged, including the unmatched opening quote before "we may contact you" in SMS Communications.
 - **Open:** the tab title "Privacy Policy | Boyd Innovation" and the meta description (the "Who we are" opening) are new, because the live versions couldn't be recovered.
+
+## Virtual tour updated (2026-12-02, post-launch)
+
+- **Space page:** the tour iframe now loads `https://emryn3d.com/boyd-innovation-center` (was `3d.emrynvs.com/tour/…`), with the new embed's `allow="fullscreen; xr-spatial-tracking"`. The existing 4:3 rounded frame, lazy loading and iframe title are kept.

@@ -47,7 +47,7 @@ No page-specific Code Injection on /programs.
 | Integration | Details | Astro location |
 |---|---|---|
 | HubSpot event space inquiry pop-up | CTA `217149021356`, the "Inquire" button | `hubspotCta: eventSpaceInquiry` in [space.yaml](src/content/space.yaml) |
-| Virtual tour embed | `https://3d.emrynvs.com/tour/boyd-innovation-center` (iframe, lazy) | [VirtualTour.astro](src/components/space/VirtualTour.astro) |
+| Virtual tour embed | `https://emryn3d.com/boyd-innovation-center` (iframe, lazy) | [VirtualTour.astro](src/components/space/VirtualTour.astro) |
 | Coworks room booking | Link to `boydinnovation.coworksapp.com/book/429?type=rooms` | space.yaml |
 | Coworks day pass | Same day pass link as the homepage | space.yaml |
 

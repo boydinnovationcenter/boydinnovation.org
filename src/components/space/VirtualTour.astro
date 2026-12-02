@@ -14,7 +14,7 @@ const { eyebrow, heading, embedUrl, title } = Astro.props;
 		<p class="tour__eyebrow">{eyebrow}</p>
 		<h2 id="tour-heading">{heading}</h2>
 		<div class="tour__frame">
-			<iframe src={embedUrl} title={title} allowfullscreen loading="lazy"></iframe>
+			<iframe src={embedUrl} title={title} allow="fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
 		</div>
 	</div>
 </section>
