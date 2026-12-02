@@ -108,21 +108,21 @@ home:
       - label: "LAUNCH"
         color: navy
         programs:
-          - title: "Product Jam"
-            # The live site links only the word "Product".
-            linkText: "Product"
+          - title: "StartStak Cohort"
             href: /programs
-            description: "All-day founder working session brings founders, mentors, experts, and AI to take your product to the next level."
+            description: "The Lighthouse helps founders and companies develop a researched, coherent business plan and prepare to enter the market."
           - title: "Customer Discovery"
             href: /programs
             description: "Customer Discovery is a 6-week cohort program to master structured interviews and ensure you’re building what the market will buy."
       - label: "TRACTION"
         color: black
         programs:
+          - title: "Product Jam"
+            # The live site links only the word "Product".
+            linkText: "Product"
+            href: /programs
+            description: "All-day founder working session brings founders, mentors, experts, and AI to take your product to the next level."
           - title: "Growth Jam"
             linkText: "Growth"
             href: /programs
             description: "All-day session puts AI tools in your hands to tackle customer acquisition head-on."
-          - title: "Traction Stage Accelerator Cohort"
-            href: /programs
-            description: "More info coming soon! Please reach out if you are interested in applying."

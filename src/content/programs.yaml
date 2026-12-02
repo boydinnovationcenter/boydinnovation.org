@@ -65,16 +65,17 @@ programs:
       tagline: "Take the leap from prototype to paying customer."
       color: navy
       programs:
+        - title: "StartStak Cohort"
+          badge: "COMING SPRING 2027"
+          description:
+            - "The Lighthouse helps founders and companies develop a researched, coherent business plan and prepare to enter the market. It combines StartStak’s business-planning methodology, guided AI workflows, practical learning, and expert support in one connected experience."
+            - "You bring your domain expertise and vision. Lighthouse guides the research, questions, and decisions that turn them into a business plan you understand and can act on."
+          actions:
+            - { label: "APPLY", hubspotCta: programInterest }
         - title: "Customer Discovery"
           badge: "NEXT COHORT: SPRING 2027"
           description:
             - "The most successful startups don’t begin with the product — they begin with the customer. Customer Discovery is a 6-week cohort program that helps early-stage founders validate their ideas, test assumptions, and build a business model rooted in real customer needs."
-          actions:
-            - { label: "APPLY", hubspotCta: programInterest }
-        - title: "Product Jam"
-          badge: "FALL 2026"
-          description:
-            - "We’ll bring together founders, designers, and product leaders to go from concept to working prototype using AI-powered development tools. You will use platforms like Claude and Lovable to move at a pace that was not possible two years ago, turning business ideas into testable prototypes before the day is over."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
 
@@ -83,16 +84,16 @@ programs:
       tagline: "Scale your startup here in Columbia."
       color: black
       programs:
-        - title: "Growth Jam"
-          badge: "FALL 2026"
+        - title: "Product Jam"
+          badge: "SPRING 2027"
           description:
-            - "Put AI tools in your hands to tackle customer acquisition head-on. Working alongside growth marketers, sales leaders, and AI practitioners, you will use Claude and purpose-built AI skills packs to research markets, generate campaigns, build landing pages, and validate strategies, all in a single day."
+            - "We’ll bring together founders, designers, and product leaders to go from concept to working prototype using AI-powered development tools. You will use platforms like Claude and Lovable to move at a pace that was not possible two years ago, turning business ideas into testable prototypes before the day is over."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
-        - title: "Traction Stage Accelerator Cohort"
-          badge: "COMING SOON"
+        - title: "Growth Jam"
+          badge: "SPRING 2027"
           description:
-            - "Join a part-time accelerator cohort designed for early stage founders in the launch and early traction stage, with mentorship and a structured curriculum to get you from MVP to capital ready."
+            - "Put AI tools in your hands to tackle customer acquisition head-on. Working alongside growth marketers, sales leaders, and AI practitioners, you will use Claude and purpose-built AI skills packs to research markets, generate campaigns, build landing pages, and validate strategies, all in a single day."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
 

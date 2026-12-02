@@ -755,3 +755,16 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 ## Virtual tour updated (2026-12-02, post-launch)
 
 - **Space page:** the tour iframe now loads `https://emryn3d.com/boyd-innovation-center` (was `3d.emrynvs.com/tour/…`), with the new embed's `allow="fullscreen; xr-spatial-tracking"`. The existing 4:3 rounded frame, lazy loading and iframe title are kept.
+
+## Deep Dive Workshops: past workshops (2026-12-02, post-launch)
+
+- **Removed** the "Returning Fall 2026!" line, at Kennedy's request.
+- **Added** a Past Workshops section (titles and speakers supplied by Kennedy) between the intro and the photo strip.
+- **Meta description:** "Apply now for Fall 2026!" is now "Apply now!", at Kennedy's request.
+
+## Program order (2026-12-02, post-launch)
+
+- **Product Jam** moves from Launch to Traction, next to Growth Jam, on the homepage and Programs page, so each stage still has two programs.
+- **StartStak Cohort** replaces Traction Stage Accelerator Cohort on the homepage and Programs page, and moves from Traction to first in Launch so the order is StartStak, Customer Discovery, then the founder jams. Copy is from StartStak's Lighthouse PDF, supplied by Kennedy.
+- **Badges:** StartStak is "COMING SPRING 2027"; both jams are "SPRING 2027" (were "FALL 2026"). StartStak keeps the accelerator's APPLY button (HubSpot Program Interest form).
+- **Programs page, 320px:** long badges (Customer Discovery, StartStak) stuck out past the card's right edge. Badges can now shrink and wrap; wider screens are unchanged.

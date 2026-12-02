@@ -52,7 +52,7 @@ Each program sits under its stage (Ecosystem Engagement, Ideation, Launch, Tract
 
 ```yaml
         - title: "Product Jam"
-          badge: "FALL 2026"
+          badge: "SPRING 2027"
           description:
             - "First paragraph."
             - "**Bold sentence.** Normal text."
@@ -276,7 +276,7 @@ Each of these pages has one content file in `src/content/`:
 | Page | File | What's in it |
 |---|---|---|
 | /contact | `contact.yaml` | Heading, intro line, and the HubSpot form ID (`hubspotFormId`). |
-| /deep-dive-workshops | `deep-dive-workshops.yaml` | Hero, the workshop text (`*Returning Fall 2026!*` is in italics), the Apply button and the five strip photos. |
+| /deep-dive-workshops | `deep-dive-workshops.yaml` | Hero, the workshop text, the Apply button, the Past Workshops list and the five strip photos. To add a past workshop, add a `title` and `speaker` under `past.workshops`; they show in the order listed. |
 | /programs/carolina-ventures | `carolina-ventures.yaml` | Hero, intro and photo, and the cohort schedule. Each session is one line under `schedule.sessions` with a `date` and `label`; add, remove or reorder lines for a new semester. |
 | /event-guide | `event-guide.yaml` | Quick facts (address, phone, Wi-Fi), parking options, arrival notes, AV and kitchen info. In parking options, `**bold**` and `[link text](https://…)` work. |
 | /links | `links.yaml` | The buttons on the "link in bio" page, top to bottom. Each has a `label` and an `href`; links starting with `http` open in a new tab. Update the Startup Sprint button's date when the next one is announced. |

@@ -1,10 +1,10 @@
 # Deep Dive Workshops page (https://boydinnovation.org/deep-dive-workshops).
-# Title, description and social image are copied exactly from the live page.
+# Title and social image are copied exactly from the live page.
 
 deepDive:
   seo:
     title: "Business Strategy Workshops for Startups | Boyd Innovation"
-    description: "Sharpen your startup's business strategy at the BIC's Deep Dive Workshops. Finance, legal, fundraising, and more. Apply now for Fall 2026!"
+    description: "Sharpen your startup's business strategy at the BIC's Deep Dive Workshops. Finance, legal, fundraising, and more. Apply now!"
     ogImage: "https://boydinnovation.org/og/boyd-innovation-logo.png"
   hero:
     heading: "Deep Dive Workshops"
@@ -14,7 +14,6 @@ deepDive:
     paragraphs:
       - "We host a regular workshop series diving deep into specific tech founder topics, including finance, legal, fundraising, and more."
       - "They are modular in nature but flow together and build on one another. Come to the one you need right now, or collect them all!"
-      - "*Returning Fall 2026!*"
     image: ../assets/images/deep-dive/workshop.jpg
     alt: "Founders taking notes at tables during a Boyd Innovation Center workshop"
     # The button opens the HubSpot "Program Interest" pop-up form.
@@ -22,6 +21,20 @@ deepDive:
       label: "APPLY"
       hubspotCta: programInterest
       srContext: "for Deep Dive Workshops"
+  # "Past Workshops" list, shown in this order. Add a workshop as a title and speaker.
+  past:
+    heading: "Past Workshops"
+    workshops:
+      - title: "Go-to-Market for New Ventures"
+        speaker: "James Albis"
+      - title: "Validation on a Shoestring Budget"
+        speaker: "Neil Salvage"
+      - title: "AI Tools for Business Owners"
+        speaker: "Kevin Schumacher"
+      - title: "Know Your Numbers: The Financial Framework Every Founder Needs"
+        speaker: "Lanford Holloway"
+      - title: "SEO Power Hour"
+        speaker: "Jade Pruett"
   # Edge-to-edge strip of five photos (narrow, wide, wide, wide, narrow).
   photos:
     - image: ../assets/images/deep-dive/strip-1-networking.jpg

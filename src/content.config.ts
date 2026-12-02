@@ -617,6 +617,11 @@ const deepDive = defineCollection({
 				/** The button opens a HubSpot pop-up form. */
 				cta: z.object({ label: z.string(), hubspotCta: hubspotCtaName, srContext: z.string().optional() }),
 			}),
+			/** "Past Workshops" list, shown in this order. */
+			past: z.object({
+				heading: z.string(),
+				workshops: z.array(z.object({ title: z.string(), speaker: z.string() })),
+			}),
 			photos: z.array(z.object({ image: image(), alt: z.string() })).length(5),
 		}),
 });
