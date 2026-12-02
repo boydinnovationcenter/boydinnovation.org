@@ -72,12 +72,14 @@ programs:
             - "You bring your domain expertise and vision. Lighthouse guides the research, questions, and decisions that turn them into a business plan you understand and can act on."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
+            - { label: "LEARN MORE", href: "https://startstak.ai/" }
         - title: "Customer Discovery"
           badge: "NEXT COHORT: SPRING 2027"
           description:
             - "The most successful startups don’t begin with the product — they begin with the customer. Customer Discovery is a 6-week cohort program that helps early-stage founders validate their ideas, test assumptions, and build a business model rooted in real customer needs."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
+            - { label: "LEARN MORE", href: "https://www.innovatecharlotte.org/customer-discovery-labs" }
 
     - id: traction
       name: "Traction"
@@ -90,12 +92,14 @@ programs:
             - "We’ll bring together founders, designers, and product leaders to go from concept to working prototype using AI-powered development tools. You will use platforms like Claude and Lovable to move at a pace that was not possible two years ago, turning business ideas into testable prototypes before the day is over."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
+            - { label: "LEARN MORE", href: "https://www.innovatecharlotte.org/founderjam" }
         - title: "Growth Jam"
           badge: "SPRING 2027"
           description:
             - "Put AI tools in your hands to tackle customer acquisition head-on. Working alongside growth marketers, sales leaders, and AI practitioners, you will use Claude and purpose-built AI skills packs to research markets, generate campaigns, build landing pages, and validate strategies, all in a single day."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
+            - { label: "LEARN MORE", href: "https://www.innovatecharlotte.org/founderjam" }
 
   recurring:
     eyebrow: "MEMBERS ONLY"

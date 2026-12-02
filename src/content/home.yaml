@@ -60,8 +60,8 @@ home:
     dayPass:
       title: "Day Pass"
       description: "Flexible single-day access to all Boyd Innovation Center shared spaces, 9am–5pm. Come see the space, explore coworking options, try out one of our soundproof phone booths, and discover why BIC is the place to build a tech startup in the Midlands."
-      link: { label: "BUY A DAY PASS ▶", href: "https://boydinnovation.coworksapp.com/day-pass-signup/429?plan=8033" }
-      mobileLinkLabel: "BOOK A DAY PASS ▶"
+      link: { label: "BUY A DAY PASS", href: "https://boydinnovation.coworksapp.com/day-pass-signup/429?plan=8033" }
+      mobileLinkLabel: "BOOK A DAY PASS"
 
   events:
     heading: "Tech Startup Events"

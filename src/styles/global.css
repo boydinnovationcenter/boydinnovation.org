@@ -108,6 +108,36 @@ a {
 	line-height: 1.8;
 }
 
+/* Arrow after the text of every link that opens in a new tab. Not on image or
+   icon links, or Eventbrite buttons (they open a pop-up on the page). */
+a[target='_blank']:not(:has(img, svg), [data-eventbrite-id])::after {
+	content: '';
+	display: inline-block;
+	flex: none;
+	width: 0.6em;
+	height: 0.6em;
+	margin-left: 0.3em;
+	vertical-align: 0.1em;
+	background: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 2.5h6v6M9.5 2.5 2.5 9.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* In running text, keep the arrow on the same line as the last word. */
+:is(.prose a, p > a)[target='_blank']:not(:has(img, svg), [data-eventbrite-id], [class]) {
+	padding-right: 0.9em;
+}
+
+:is(.prose a, p > a)[target='_blank']:not(:has(img, svg), [data-eventbrite-id], [class])::after {
+	margin-right: -0.9em;
+}
+
+@media (forced-colors: active) {
+	a[target='_blank']::after {
+		forced-color-adjust: none;
+		background-color: LinkText;
+	}
+}
+
 /* "LEARN MORE ▶" style inline text links */
 .text-link {
 	font-size: var(--text-sm);

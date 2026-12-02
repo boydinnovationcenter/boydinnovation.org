@@ -768,3 +768,7 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 - **StartStak Cohort** replaces Traction Stage Accelerator Cohort on the homepage and Programs page, and moves from Traction to first in Launch so the order is StartStak, Customer Discovery, then the founder jams. Copy is from StartStak's Lighthouse PDF, supplied by Kennedy.
 - **Badges:** StartStak is "COMING SPRING 2027"; both jams are "SPRING 2027" (were "FALL 2026"). StartStak keeps the accelerator's APPLY button (HubSpot Program Interest form).
 - **Programs page, 320px:** long badges (Customer Discovery, StartStak) stuck out past the card's right edge. Badges can now shrink and wrap; wider screens are unchanged.
+- **Customer Discovery (2026-12-02):** LEARN MORE button added on the Programs page, to innovatecharlotte.org/customer-discovery-labs, at Kennedy's request.
+- **Product Jam and Growth Jam:** LEARN MORE buttons added, to innovatecharlotte.org/founderjam.
+- **New-tab arrows (site-wide, at Kennedy's request):** every text link or button that opens in a new tab shows the arrow first used on Partnerships in the menu. It's one rule in [global.css](src/styles/global.css), so new links get it automatically. Image and icon links don't get it, nor do Eventbrite buttons, which open a pop-up. On the Day Pass links it replaces the "▶".
+- **StartStak Cohort:** LEARN MORE button added on the Programs page, to startstak.ai.
