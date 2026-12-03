@@ -18,6 +18,8 @@ programs:
     cta: { label: "BOOK A TOUR", href: /book-a-tour }
     image: ../assets/images/programs/hero.jpg
     alt: "Founders listening to a speaker at a program session at Boyd Innovation Center in Columbia, SC"
+    # Typed out, letter by letter, above the four stage cards.
+    stagesPrompt: "Where are you right now?"
 
   # Each stage appears in the hero (as a card) and in the program timeline.
   stages:

@@ -13,10 +13,11 @@ interface Props {
 	cta: Action;
 	image: ImageMetadata;
 	alt: string;
+	stagesPrompt?: string;
 	stages: { id: string; name: string; tagline: string }[];
 }
 
-const { eyebrow, heading, cta, image, alt, stages } = Astro.props;
+const { eyebrow, heading, cta, image, alt, stagesPrompt, stages } = Astro.props;
 // Smaller texture on phones so it doesn't compete with the hero photo (the LCP image).
 const background = await getImage({ src: swirl, width: 1920, format: 'webp' });
 const backgroundSmall = await getImage({ src: swirl, width: 800, format: 'webp' });
@@ -45,6 +46,18 @@ const backgroundSmall = await getImage({ src: swirl, width: 800, format: 'webp' 
 	</div>
 
 	<nav class="container stage-links" aria-label="Program stages">
+		{
+			stagesPrompt && (
+				<p class="stage-links__prompt">
+					<span class="stage-links__mark" aria-hidden="true">
+						&gt;
+					</span>
+					<span class="stage-links__typed" style={`--chars: ${stagesPrompt.length}`}>
+						{stagesPrompt}
+					</span>
+				</p>
+			)
+		}
 		<ol role="list">
 			{
 				stages.map((stage, i) => (
@@ -110,6 +123,62 @@ const backgroundSmall = await getImage({ src: swirl, width: 800, format: 'webp' 
 
 	.stage-links {
 		margin-top: var(--space-6);
+	}
+
+	/* "> Where are you right now?" typed out letter by letter, then a blinking cursor.
+	   Space Mono is monospaced, so the text is exactly --chars "ch" wide. The full
+	   text is always in the page; only its width animates. */
+	.stage-links__prompt {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-bottom: var(--space-3);
+		font-family: var(--font-display);
+		font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.4rem);
+		line-height: 1.4;
+	}
+
+	.stage-links__mark {
+		color: var(--color-accent);
+	}
+
+	.stage-links__typed {
+		display: inline-block;
+		white-space: nowrap;
+		overflow: hidden;
+	}
+
+	.stage-links__prompt::after {
+		content: '';
+		width: 0.55em;
+		height: 1.05em;
+		margin-left: -0.45rem;
+		background: var(--color-accent);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.stage-links__typed {
+			animation: type 1.6s steps(var(--chars)) 0.6s both;
+		}
+
+		.stage-links__prompt::after {
+			animation: blink 1.1s steps(1) infinite;
+		}
+	}
+
+	@keyframes type {
+		from {
+			width: 0;
+		}
+		to {
+			width: calc(var(--chars) * 1ch);
+		}
+	}
+
+	@keyframes blink {
+		50% {
+			opacity: 0;
+		}
 	}
 
 	.stage-links ol {
@@ -180,7 +249,8 @@ const backgroundSmall = await getImage({ src: swirl, width: 800, format: 'webp' 
 			margin-top: 5.6rem;
 		}
 
-		.stage-links ol {
+		.stage-links ol,
+		.stage-links__prompt {
 			padding-inline: clamp(0rem, 8.6vw - 4.5rem, 3.5rem);
 		}
 	}

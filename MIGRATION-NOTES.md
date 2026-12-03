@@ -772,3 +772,7 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 - **Product Jam and Growth Jam:** LEARN MORE buttons added, to innovatecharlotte.org/founderjam.
 - **New-tab arrows (site-wide, at Kennedy's request):** every text link or button that opens in a new tab shows the arrow first used on Partnerships in the menu. It's one rule in [global.css](src/styles/global.css), so new links get it automatically. Image and icon links don't get it, nor do Eventbrite buttons, which open a pop-up. On the Day Pass links it replaces the "▶".
 - **StartStak Cohort:** LEARN MORE button added on the Programs page, to startstak.ai.
+
+## Programs page: "Where are you right now?" (2026-12-03, post-launch)
+
+- A typed-out "> Where are you right now?" line with a blinking cursor now sits above the four stage cards, at Kennedy's request. The text is `hero.stagesPrompt` in programs.yaml. Visitors with reduced motion see the whole line at once, with a steady cursor.

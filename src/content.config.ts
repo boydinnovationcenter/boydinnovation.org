@@ -122,6 +122,8 @@ const programs = defineCollection({
 				cta: action,
 				image: image(),
 				alt: z.string(),
+				/** Line typed out above the stage cards, e.g. "Where are you right now?". */
+				stagesPrompt: z.string().optional(),
 			}),
 			stages: z.array(
 				z.object({
