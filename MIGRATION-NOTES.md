@@ -776,3 +776,4 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 ## Programs page: "Where are you right now?" (2026-12-03, post-launch)
 
 - A typed-out "> Where are you right now?" line with a blinking cursor now sits above the four stage cards, at Kennedy's request. The text is `hero.stagesPrompt` in programs.yaml. Visitors with reduced motion see the whole line at once, with a steady cursor.
+- **Homepage:** "What are you looking for?" types out the same way, using the shared [TypedPrompt.astro](src/components/TypedPrompt.astro). At 320px it now fits on one line instead of wrapping onto two.

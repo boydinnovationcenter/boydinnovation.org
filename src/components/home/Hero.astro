@@ -8,6 +8,7 @@
  * Here the panel sits in normal flow and is pulled up with a negative margin,
  * so it never causes overflow and the next section doesn't need a spacer.
  */
+import TypedPrompt from '../TypedPrompt.astro';
 import { Image } from 'astro:assets';
 import BackgroundVideoControl from '../BackgroundVideoControl.astro';
 import flywheel from '../../assets/images/brand/flywheel.png';
@@ -66,7 +67,7 @@ const parseLine = (line: string) =>
 
 <section class="explore" aria-labelledby="explore-heading">
 	<div class="container">
-		<h2 id="explore-heading">{explore.heading}</h2>
+		<TypedPrompt as="h2" id="explore-heading" class="explore__heading" text={explore.heading} />
 		<ul class="explore__panel" role="list">
 			{
 				explore.cards.map((card) => (
@@ -172,8 +173,13 @@ const parseLine = (line: string) =>
 		padding-bottom: var(--space-6);
 	}
 
-	.explore h2 {
+	/* Typed out like the Programs page prompt (TypedPrompt.astro). Its line box
+	   stays --text-h2 × 1.25 tall so the panel overlap is unchanged; the type
+	   shrinks on narrow phones so the whole line fits. */
+	.explore :global(.explore__heading) {
+		--typed-size: clamp(1rem, 4.6vw, var(--text-h2));
 		margin-bottom: 1rem;
+		line-height: calc(var(--text-h2) * 1.25);
 		color: var(--color-text-on-dark);
 	}
 
