@@ -15,7 +15,7 @@ interface Props {
 	image: ImageMetadata;
 	alt: string;
 	stagesPrompt?: string;
-	stages: { id: string; name: string; tagline: string }[];
+	stages: { id: string; name: string; tagline?: string }[];
 }
 
 const { eyebrow, heading, cta, image, alt, stagesPrompt, stages } = Astro.props;
@@ -48,7 +48,7 @@ const backgroundSmall = await getImage({ src: swirl, width: 800, format: 'webp' 
 
 	<nav class="container stage-links" aria-label="Program stages">
 		{stagesPrompt && <TypedPrompt class="stage-links__prompt" text={stagesPrompt} />}
-		<ol role="list">
+		<ol role="list" style={`--stage-count: ${stages.length}`}>
 			{
 				stages.map((stage, i) => (
 					<li>
@@ -56,7 +56,7 @@ const backgroundSmall = await getImage({ src: swirl, width: 800, format: 'webp' 
 							<Image class="stage-link__icon" src={flywheel} alt="" width={20} densities={[1, 2, 3]} />
 							<span class="stage-link__number">STAGE {String(i + 1).padStart(2, '0')}</span>
 							<span class="stage-link__name">{stage.name}</span>
-							<span class="stage-link__tagline">{stage.tagline}</span>
+							{stage.tagline && <span class="stage-link__tagline">{stage.tagline}</span>}
 						</a>
 					</li>
 				))
@@ -129,6 +129,11 @@ const backgroundSmall = await getImage({ src: swirl, width: 800, format: 'webp' 
 		list-style: none;
 	}
 
+	/* Phones: two per row; an odd last card spans the row. */
+	.stage-links li:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+
 	.stage-link {
 		position: relative;
 		display: flex;
@@ -169,9 +174,14 @@ const backgroundSmall = await getImage({ src: swirl, width: 800, format: 'webp' 
 		line-height: 1.8;
 	}
 
+	/* Tablet and up: one row, however many stages there are. */
 	@media (min-width: 48rem) {
 		.stage-links ol {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--stage-count, 4), minmax(0, 1fr));
+		}
+
+		.stage-links li:last-child:nth-child(odd) {
+			grid-column: auto;
 		}
 	}
 

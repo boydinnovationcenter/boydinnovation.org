@@ -8,7 +8,7 @@ import { inlineMarkdown } from '../../lib/inline-markdown';
 import CtaButton from '../CtaButton.astro';
 
 type Action = { label: string; href?: string; hubspotCta?: keyof typeof tracking.hubspotCtas };
-type Color = 'green' | 'blue' | 'navy' | 'black';
+type Color = 'green' | 'blue' | 'navy' | 'navy-deep' | 'black';
 
 interface Props {
 	stages: {
@@ -72,10 +72,12 @@ const { stages } = Astro.props;
 		--stage-green: var(--color-green);
 		--stage-blue: var(--color-blue);
 		--stage-navy: var(--color-navy);
+		--stage-navy-deep: var(--color-navy-deep);
 		--stage-black: var(--color-black);
 		--stage-green-label: var(--color-green);
 		--stage-blue-label: var(--color-blue);
 		--stage-navy-label: var(--color-navy-deep);
+		--stage-navy-deep-label: var(--color-navy-deep);
 		--stage-black-label: var(--color-black);
 		--rail: 2.25rem; /* column holding the dot and line */
 		--dot: 1.8rem;

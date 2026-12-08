@@ -22,10 +22,13 @@ programs:
     stagesPrompt: "Where are you right now?"
 
   # Each stage appears in the hero (as a card) and in the program timeline.
+  # Stages and months follow the "From IDEA to $100,000 ARR" programs slide (Dec 2026).
+  # `tagline` is the short milestone line under the stage name on the hero card,
+  # to help founders see which stage they're in.
   stages:
-    - id: ecosystem-engagement
-      name: "Ecosystem Engagement"
-      tagline: "Big things start with showing up."
+    - id: community-events
+      name: "Community Events"
+      tagline: "Exploring · Connecting"
       color: green
       programs:
         - title: "Tech on Tap"
@@ -45,58 +48,66 @@ programs:
 
     - id: ideation
       name: "Ideation"
-      tagline: "Pressure-test your idea before the market does."
+      tagline: "Idea · Defining the problem"
       color: blue
       programs:
         - title: "Startup Sprint"
+          badge: "SPRING 2027"
           description:
             - "Startup Sprint is a fast-paced, 24-hour event where aspiring entrepreneurs, developers, designers, and innovators come together to experience what it takes to build a startup."
           actions:
             - { label: "LEARN MORE", href: /startup-sprint }
-        - title: "Deep Dive Workshops"
-          badge: "MONTHLY"
+        - title: "SPARK803 Cohort"
+          badge: "FEBRUARY 2027"
           description:
-            - "We host a regular workshop series diving deep into specific tech founder topics, including finance, legal, fundraising, and more."
-            - "They are modular in nature but flow together and build on one another. Come to the one you need right now, or collect them all!"
+            - "A 10-week, in-person cohort that takes your business idea to MVP."
+            - "Have a brilliant new business idea? SPARK803’s inaugural cohort gives you exclusive access to specialized resources, expert guidance, and a community of innovators."
           actions:
-            - { label: "APPLY", hubspotCta: programInterest }
-            - { label: "LEARN MORE", href: /deep-dive-workshops }
+            - { label: "APPLY", href: "https://www.spark803.com/apply" }
+            - { label: "LEARN MORE", href: "https://www.spark803.com/" }
 
     - id: launch
       name: "Launch"
-      tagline: "Take the leap from prototype to paying customer."
+      tagline: "MVP · Beta"
       color: navy
       programs:
-        - title: "StartStak Cohort"
-          badge: "COMING SPRING 2027"
+        - title: "Idea to Direction Workshop"
+          badge: "JANUARY 2027"
           description:
-            - "The Lighthouse helps founders and companies develop a researched, coherent business plan and prepare to enter the market. It combines StartStak’s business-planning methodology, guided AI workflows, practical learning, and expert support in one connected experience."
-            - "You bring your domain expertise and vision. Lighthouse guides the research, questions, and decisions that turn them into a business plan you understand and can act on."
+            - "**Starts January 26. Four sessions, one hour a day. 25 founders, by application.**"
+            - "Work with experienced operators to pressure-test your idea, define the problem you want to solve, and identify the first customer to focus on. Bring your questions and work through them with guidance."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
             - { label: "LEARN MORE", href: "https://startstak.ai/" }
+        - title: "StartStak Lighthouse"
+          badge: "FEBRUARY 2027"
+          description:
+            - "**Kicks off February 8. A 10-week program for 10 founders selected from the workshop.**"
+            - "Build a full business plan using The Lighthouse, StartStak’s business-planning platform, with hands-on support from experienced operators. Work through the research, questions, and decisions that connect your idea to a real business you understand."
+          actions:
+            - { label: "LEARN MORE", href: "https://startstak.ai/" }
+
+    - id: traction
+      name: "Traction"
+      tagline: "Early Revenue"
+      color: black
+      programs:
         - title: "Customer Discovery"
-          badge: "NEXT COHORT: SPRING 2027"
+          badge: "JANUARY 2027"
           description:
             - "The most successful startups don’t begin with the product — they begin with the customer. Customer Discovery is a 6-week cohort program that helps early-stage founders validate their ideas, test assumptions, and build a business model rooted in real customer needs."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
             - { label: "LEARN MORE", href: "https://www.innovatecharlotte.org/customer-discovery-labs" }
-
-    - id: traction
-      name: "Traction"
-      tagline: "Scale your startup here in Columbia."
-      color: black
-      programs:
         - title: "Product Jam"
-          badge: "SPRING 2027"
+          badge: "MARCH 2027"
           description:
             - "We’ll bring together founders, designers, and product leaders to go from concept to working prototype using AI-powered development tools. You will use platforms like Claude and Lovable to move at a pace that was not possible two years ago, turning business ideas into testable prototypes before the day is over."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
             - { label: "LEARN MORE", href: "https://www.innovatecharlotte.org/founderjam" }
         - title: "Growth Jam"
-          badge: "SPRING 2027"
+          badge: "MARCH 2027"
           description:
             - "Put AI tools in your hands to tackle customer acquisition head-on. Working alongside growth marketers, sales leaders, and AI practitioners, you will use Claude and purpose-built AI skills packs to research markets, generate campaigns, build landing pages, and validate strategies, all in a single day."
           actions:

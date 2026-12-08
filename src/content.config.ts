@@ -92,7 +92,7 @@ const home = defineCollection({
 		}),
 });
 
-const stageColor = z.enum(['green', 'blue', 'navy', 'black']);
+const stageColor = z.enum(['green', 'blue', 'navy', 'navy-deep', 'black']);
 
 /** A button: either a link (`href`) or a HubSpot pop-up (`hubspotCta`, a key of `tracking.hubspotCtas`). */
 const action = z
@@ -130,7 +130,8 @@ const programs = defineCollection({
 					/** Used for the #anchor the hero's stage cards link to. */
 					id: z.string().regex(/^[a-z0-9-]+$/),
 					name: z.string(),
-					tagline: z.string(),
+					/** Optional line under the stage name on the hero card. */
+					tagline: z.string().optional(),
 					color: stageColor,
 					programs: z.array(
 						z.object({

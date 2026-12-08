@@ -48,7 +48,7 @@ Everything on the Programs page is in **`src/content/programs.yaml`**, including
 
 ### Changing a program
 
-Each program sits under its stage (Ecosystem Engagement, Ideation, Launch, Traction):
+Each program sits under its stage (Community Events, Ideation, Launch, Traction):
 
 ```yaml
         - title: "Product Jam"
@@ -69,7 +69,7 @@ Each program sits under its stage (Ecosystem Engagement, Ideation, Launch, Tract
 
 To add a program, copy an existing one within its stage. Two programs per stage looks best on wide screens, but any number works.
 
-The stage names and taglines in the `stages` list also fill the four stage cards at the top of the page.
+The stage names in the `stages` list also fill the stage cards at the top of the page (one card per stage, all in one row on wider screens). Add `tagline:` to a stage to show a line under its name on that card. Each stage's `color` is one of green, blue, navy, navy-deep or black.
 
 ## Space page
 

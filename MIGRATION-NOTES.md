@@ -777,3 +777,16 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 
 - A typed-out "> Where are you right now?" line with a blinking cursor now sits above the four stage cards, at Kennedy's request. The text is `hero.stagesPrompt` in programs.yaml. Visitors with reduced motion see the whole line at once, with a steady cursor.
 - **Homepage:** "What are you looking for?" types out the same way, using the shared [TypedPrompt.astro](src/components/TypedPrompt.astro). At 320px it now fits on one line instead of wrapping onto two.
+
+## Programs page: stages from the programs slide (2026-12-08, post-launch)
+
+Kennedy asked for the Programs page to follow the "From IDEA to $100,000 ARR" slide (SPARK803 graduation deck), then adjusted it the same day:
+
+- **Stages:** Community Events (was Ecosystem Engagement) → Ideation → Launch → Traction, with the same colors as before. The old stage slogans were replaced on the hero cards by short milestones Kennedy chose: Exploring · Connecting / Idea · Defining the problem / MVP · Beta / Early Revenue. The hero's stage cards now size to however many stages there are (one row from 768px up; on phones two per row, with an odd last card full width).
+- **Community Events:** Tech on Tap and Tech Beans, unchanged.
+- **Ideation:** Startup Sprint (SPRING 2027) and new SPARK803 Cohort (FEBRUARY 2027). SPARK803 copy combines the slide ("10 week, in person cohort · Idea to MVP") with spark803.com's Cohort 1 blurb ("our" → "SPARK803’s"). APPLY → spark803.com/apply, LEARN MORE → spark803.com.
+- **Launch:** Idea to Direction Workshop (JANUARY 2027) and StartStak Lighthouse (FEBRUARY 2027), replacing the StartStak Cohort card. Copy is from StartStak's landing page doc. The workshop keeps the Program Interest APPLY pop-up until /startstak is live; the Lighthouse has no APPLY, since its 10 founders are selected from the workshop. Both LEARN MORE → startstak.ai.
+- **Traction:** Customer Discovery (JANUARY 2027, moved from Launch), Product Jam and Growth Jam (separate cards, MARCH 2027 per the slide).
+- **Capital Ready / GrowCo Fund:** added from the slide, then removed the same day at Kennedy's request. (The `navy-deep` stage color added for it is still available.)
+- **Removed:** Deep Dive Workshops (not on the slide; Kennedy's call). The /deep-dive-workshops page still exists but nothing on the site links to it now.
+- **Not yet changed:** the homepage "Programs for Columbia’s Tech Founders At All Stages" section still shows the old four stages.
