@@ -778,6 +778,13 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 - A typed-out "> Where are you right now?" line with a blinking cursor now sits above the four stage cards, at Kennedy's request. The text is `hero.stagesPrompt` in programs.yaml. Visitors with reduced motion see the whole line at once, with a steady cursor.
 - **Homepage:** "What are you looking for?" types out the same way, using the shared [TypedPrompt.astro](src/components/TypedPrompt.astro). At 320px it now fits on one line instead of wrapping onto two.
 
+## Carolina Ventures: spring 2027 schedule (2026-12-15, post-launch)
+
+- Heading now "Carolina Ventures Spring Cohort Schedule", with 7 boxes from the Faber spring calendar, chosen with Kennedy: Jan 20 Spring Cohort Kickoff; Feb 3 Faber Speaker Series: Billy Paynter, EquiTrack; Feb 17 National Entrepreneurship Week; Mar 3 Cohort Meeting; Mar 5 Proving Ground Applications Due; Mar 17 AI Workshop, Part 1; Apr 23 Proving Ground. Date and label only (no times or places), as before.
+- Left off: spring break, Masters Week, the Faber 30th anniversary dinner, the Feb 24 speaker series (speaker TBD), Proving Ground applications opening, the pitch workshop and semifinalist announcement, AI Workshop Part 2 (date not set) and the Apr 26 LDOC close-out (TBD). Add the last two once confirmed.
+- Layout: with 7 boxes the last one sat alone at the left, so the boxes now wrap in centered rows (a lone last box sits in the middle). Six boxes look the same as before. Kennedy asked for wider boxes so labels don't wrap awkwardly: desktop boxes are now wider (the row is 60rem instead of 48rem, with a fluid gap), and phones under 416px show one full-width box per row instead of two narrow ones. Checked at 320, 375, 414, 768, 1024 and 1440.
+- Proving Ground, the semester's culminating event, is highlighted (Kennedy's request): green border, soft green glow, green date and bold label. Any session can use `highlight: true`.
+
 ## Programs page: stages from the programs slide (2026-12-08, post-launch)
 
 Kennedy asked for the Programs page to follow the "From IDEA to $100,000 ARR" slide (SPARK803 graduation deck), then adjusted it the same day:

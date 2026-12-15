@@ -643,8 +643,8 @@ const carolinaVentures = defineCollection({
 			intro: z.object({ heading: z.string(), text: z.string(), image: image(), alt: z.string() }),
 			schedule: z.object({
 				heading: z.string(),
-				/** One box per session, in date order. */
-				sessions: z.array(z.object({ date: z.string(), label: z.string() })),
+				/** One box per session, in date order. `highlight: true` makes a box stand out (the semester's big event). */
+				sessions: z.array(z.object({ date: z.string(), label: z.string(), highlight: z.boolean().default(false) })),
 			}),
 		}),
 });

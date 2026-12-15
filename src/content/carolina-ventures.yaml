@@ -21,11 +21,12 @@ carolinaVentures:
     image: ../assets/images/carolina-ventures/student-founders.jpg
     alt: "A group of Carolina Ventures student founders at the Boyd Innovation Center"
   schedule:
-    heading: "Carolina Ventures Fall Cohort Schedule"
+    heading: "Carolina Ventures Spring Cohort Schedule"
     sessions:
-      - { date: "SEPTEMBER 8", label: "Fall Cohort Kickoff" }
-      - { date: "SEPTEMBER 22", label: "Session 2" }
-      - { date: "OCTOBER 6", label: "Session 3" }
-      - { date: "OCTOBER 20", label: "Session 4" }
-      - { date: "NOVEMBER 3", label: "Session 5" }
-      - { date: "NOVEMBER 17", label: "Fall Cohort Finale" }
+      - { date: "JANUARY 20", label: "Spring Cohort Kickoff" }
+      - { date: "FEBRUARY 3", label: "Faber Speaker Series: Billy Paynter, EquiTrack" }
+      - { date: "FEBRUARY 17", label: "National Entrepreneurship Week" }
+      - { date: "MARCH 3", label: "Cohort Meeting" }
+      - { date: "MARCH 5", label: "Proving Ground Applications Due" }
+      - { date: "MARCH 17", label: "AI Workshop, Part 1" }
+      - { date: "APRIL 23", label: "Proving Ground", highlight: true }

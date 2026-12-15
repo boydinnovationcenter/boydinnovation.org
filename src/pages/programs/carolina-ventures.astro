@@ -59,7 +59,7 @@ const structuredData = {
 			<ol class="cv-schedule__grid">
 				{
 					schedule.sessions.map((s) => (
-						<li>
+						<li class:list={{ 'cv-schedule__finale': s.highlight }}>
 							<span class="cv-schedule__date">{s.date}</span>
 							<span class="cv-schedule__label">{s.label}</span>
 						</li>
@@ -180,17 +180,24 @@ const structuredData = {
 		color: var(--color-accent);
 	}
 
+	/* Wrapping rows, centered, so a box left alone on the last row sits in the middle. */
 	.cv-schedule__grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.6rem;
-		width: min(100%, 48rem);
+		--cols: 2;
+		--col-gap: 0.6rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.6rem var(--col-gap);
+		width: min(100%, 60rem);
 		margin: clamp(var(--space-5), 3.7vw, 3.3rem) auto 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.cv-schedule__grid li {
+		flex: 0 0 calc((100% - (var(--cols) - 1) * var(--col-gap)) / var(--cols));
+		min-width: 0;
+		overflow-wrap: break-word;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
@@ -198,6 +205,21 @@ const structuredData = {
 		padding: 0.75rem 0.5rem;
 		border: 1px solid var(--color-text-on-dark);
 		border-radius: var(--radius);
+	}
+
+	/* The semester's big event (e.g. Proving Ground): green, with a soft glow. */
+	.cv-schedule__grid .cv-schedule__finale {
+		border: 2px solid var(--color-green);
+		background: linear-gradient(155deg, rgb(89 255 102 / 0.16) 0%, rgb(89 255 102 / 0.04) 100%);
+		box-shadow: 0 0 2rem rgb(89 255 102 / 0.2);
+	}
+
+	.cv-schedule__finale .cv-schedule__date {
+		color: var(--color-green);
+	}
+
+	.cv-schedule__finale .cv-schedule__label {
+		font-weight: 700;
 	}
 
 	.cv-schedule__date {
@@ -211,10 +233,21 @@ const structuredData = {
 		line-height: 1.35;
 	}
 
+	/* Narrow phones: one full-width box per row, so labels don't squeeze into tall, narrow boxes. */
+	@media (max-width: 25.99rem) {
+		.cv-schedule__grid {
+			--cols: 1;
+		}
+
+		.cv-schedule__grid li {
+			min-height: 5.25rem;
+		}
+	}
+
 	@media (min-width: 48rem) {
 		.cv-schedule__grid {
-			grid-template-columns: repeat(3, minmax(0, 13.25rem));
-			justify-content: space-between;
+			--cols: 3;
+			--col-gap: clamp(1rem, 4vw, 3rem);
 			row-gap: 3.2rem;
 		}
 	}
