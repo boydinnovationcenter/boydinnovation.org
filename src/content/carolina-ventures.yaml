@@ -22,11 +22,24 @@ carolinaVentures:
     alt: "A group of Carolina Ventures student founders at the Boyd Innovation Center"
   schedule:
     heading: "Carolina Ventures Spring Cohort Schedule"
+    # One box per date: `label` is the big line, `note` the smaller line under it
+    # (time, place, what's on). `highlight: true` makes a box stand out in green.
     sessions:
-      - { date: "JANUARY 20", label: "Spring Cohort Kickoff" }
-      - { date: "FEBRUARY 3", label: "Faber Speaker Series: Billy Paynter, EquiTrack" }
-      - { date: "FEBRUARY 17", label: "National Entrepreneurship Week" }
-      - { date: "MARCH 3", label: "Cohort Meeting" }
-      - { date: "MARCH 5", label: "Proving Ground Applications Due" }
-      - { date: "MARCH 17", label: "AI Workshop, Part 1" }
-      - { date: "APRIL 23", label: "Proving Ground", highlight: true }
+      - date: "JANUARY 20"
+        label: "Cohort Meeting"
+        note: "Spring Kickoff"
+      - date: "FEBRUARY 3"
+        label: "Cohort Meeting"
+        note: "Followed by Faber Speaker Series"
+      - date: "FEBRUARY 17"
+        label: "Cohort Meeting"
+        note: "National Entrepreneurship Week"
+      - date: "MARCH 3"
+        label: "Cohort Meeting"
+      - date: "MARCH 17"
+        label: "Cohort Meeting"
+        note: "AI Workshop"
+      - date: "APRIL 23"
+        label: "Proving Ground"
+        note: "Pitch Competition"
+        highlight: true

@@ -277,7 +277,7 @@ Each of these pages has one content file in `src/content/`:
 |---|---|---|
 | /contact | `contact.yaml` | Heading, intro line, and the HubSpot form ID (`hubspotFormId`). |
 | /deep-dive-workshops | `deep-dive-workshops.yaml` | Hero, the workshop text, the Apply button, the Past Workshops list and the five strip photos. To add a past workshop, add a `title` and `speaker` under `past.workshops`; they show in the order listed. |
-| /programs/carolina-ventures | `carolina-ventures.yaml` | Hero, intro and photo, and the cohort schedule. Each session is one line under `schedule.sessions` with a `date` and `label`; add, remove or reorder lines for a new semester. Any number of boxes works; a box left alone on the last row is centered. Add `highlight: true` to a line to make that box stand out in green (used for Proving Ground). |
+| /programs/carolina-ventures | `carolina-ventures.yaml` | Hero, intro and photo, and the cohort schedule. Each session under `schedule.sessions` has a `date`, a `label` (the big line, e.g. "Cohort Meeting") and an optional `note` (the smaller line under it: time, place, what's on); add, remove or reorder lines for a new semester. Any number of boxes works; a box left alone on the last row is centered. Add `highlight: true` to a line to make that box stand out in green (used for Proving Ground). |
 | /event-guide | `event-guide.yaml` | Quick facts (address, phone, Wi-Fi), parking options, arrival notes, AV and kitchen info. In parking options, `**bold**` and `[link text](https://…)` work. |
 | /links | `links.yaml` | The buttons on the "link in bio" page, top to bottom. Each has a `label` and an `href`; links starting with `http` open in a new tab. Update the Startup Sprint button's date when the next one is announced. |
 
