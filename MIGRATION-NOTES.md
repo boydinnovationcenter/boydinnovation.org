@@ -778,6 +778,10 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 - A typed-out "> Where are you right now?" line with a blinking cursor now sits above the four stage cards, at Kennedy's request. The text is `hero.stagesPrompt` in programs.yaml. Visitors with reduced motion see the whole line at once, with a steady cursor.
 - **Homepage:** "What are you looking for?" types out the same way, using the shared [TypedPrompt.astro](src/components/TypedPrompt.astro). At 320px it now fits on one line instead of wrapping onto two.
 
+## Programs hero: Apply for BIC Programming (local, 2026-12-21)
+
+- Kennedy asked for an "Apply for BIC Programming" button in the Programs page hero, opening the same HubSpot Program Interest pop-up as the program cards. It's the green button, first; BOOK A TOUR moves beside it as a lighter (glass) button so there aren't two green buttons. Content: `hero.applyCta` in programs.yaml. Checked at 320, 375, 768 and 1440 (no sideways scrolling; the buttons wrap onto two lines on narrow phones).
+
 ## Carolina Ventures: spring 2027 schedule (2026-12-15, post-launch)
 
 - Heading now "Carolina Ventures Spring Cohort Schedule", with 7 boxes from the Faber spring calendar, chosen with Kennedy: Jan 20 Spring Cohort Kickoff; Feb 3 Faber Speaker Series: Billy Paynter, EquiTrack; Feb 17 National Entrepreneurship Week; Mar 3 Cohort Meeting; Mar 5 Proving Ground Applications Due; Mar 17 AI Workshop, Part 1; Apr 23 Proving Ground. Date and label only (no times or places), as before.

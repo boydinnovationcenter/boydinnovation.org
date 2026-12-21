@@ -119,6 +119,8 @@ const programs = defineCollection({
 			hero: z.object({
 				eyebrow: z.string(),
 				heading: z.string(),
+				/** Optional main button shown first (green); `cta` then shows beside it as a lighter button. */
+				applyCta: action.optional(),
 				cta: action,
 				image: image(),
 				alt: z.string(),

@@ -11,6 +11,7 @@ type Action = { label: string; href?: string; hubspotCta?: keyof typeof tracking
 interface Props {
 	eyebrow: string;
 	heading: string;
+	applyCta?: Action;
 	cta: Action;
 	image: ImageMetadata;
 	alt: string;
@@ -18,7 +19,7 @@ interface Props {
 	stages: { id: string; name: string; tagline?: string }[];
 }
 
-const { eyebrow, heading, cta, image, alt, stagesPrompt, stages } = Astro.props;
+const { eyebrow, heading, applyCta, cta, image, alt, stagesPrompt, stages } = Astro.props;
 // Smaller texture on phones so it doesn't compete with the hero photo (the LCP image).
 const background = await getImage({ src: swirl, width: 1920, format: 'webp' });
 const backgroundSmall = await getImage({ src: swirl, width: 800, format: 'webp' });
@@ -29,11 +30,23 @@ const backgroundSmall = await getImage({ src: swirl, width: 800, format: 'webp' 
 		<div class="programs-hero__intro">
 			<p class="programs-hero__eyebrow">{eyebrow}</p>
 			<h1 id="programs-title">{heading}</h1>
-			<CtaButton
-				label={cta.label}
-				href={cta.href}
-				hubspotCta={cta.hubspotCta && tracking.hubspotCtas[cta.hubspotCta]}
-			/>
+			<div class="programs-hero__actions">
+				{
+					applyCta && (
+						<CtaButton
+							label={applyCta.label}
+							href={applyCta.href}
+							hubspotCta={applyCta.hubspotCta && tracking.hubspotCtas[applyCta.hubspotCta]}
+						/>
+					)
+				}
+				<CtaButton
+					label={cta.label}
+					href={cta.href}
+					hubspotCta={cta.hubspotCta && tracking.hubspotCtas[cta.hubspotCta]}
+					variant={applyCta ? 'glass' : 'primary'}
+				/>
+			</div>
 		</div>
 		<Image
 			class="programs-hero__image"
@@ -88,6 +101,12 @@ const backgroundSmall = await getImage({ src: swirl, width: 800, format: 'webp' 
 		display: grid;
 		justify-items: start;
 		gap: var(--space-3);
+	}
+
+	.programs-hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
 	}
 
 	.programs-hero__eyebrow {

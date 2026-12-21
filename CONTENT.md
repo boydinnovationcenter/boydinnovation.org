@@ -46,6 +46,8 @@ Copy an existing program under the right stage and change its text:
 
 Everything on the Programs page is in **`src/content/programs.yaml`**, including every program card. The same editing rules as the homepage apply.
 
+- **Hero buttons**: `hero.applyCta` is the green APPLY FOR BIC PROGRAMMING button (opens the HubSpot Program Interest pop-up) and `hero.cta` is BOOK A TOUR beside it. Remove the `applyCta` line to go back to BOOK A TOUR alone, in green.
+
 ### Changing a program
 
 Each program sits under its stage (Community Events, Ideation, Launch, Traction):
