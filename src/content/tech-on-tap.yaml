@@ -10,17 +10,17 @@ techOnTap:
     heading: "Tech On Tap"
     subheading: "Connect with Columbia's tech scene and learn from founders who've built, scaled, and exited companies"
     cta: { label: "MORE EVENTS", href: /events }
-    # Tech on Tap is paused until January 2027. When the next session is set, remove
-    # the # from these lines and fill them in:
+    # The next session. For each new month, change these lines:
     # - start / end: Eastern time, 24-hour clock. Not shown on the page; tells search
     #   engines when the session is.
     # - register: the Eventbrite event (the id is the number at the end of the link).
     #   Shows the Register button in the "Tech on Tap is for you if" box.
-    # start: "2027-01-21T17:00"
-    # end: "2027-01-21T18:30"
-    # register:
-    #   label: "REGISTER NOW"
-    #   eventbrite: { id: "EVENTBRITE-ID", url: "https://www.eventbrite.com/e/EVENTBRITE-LINK" }
+    # January 2027 session (speaker not announced yet).
+    start: "2027-01-21T17:00"
+    end: "2027-01-21T18:30"
+    register:
+      label: "REGISTER NOW"
+      eventbrite: { id: "2007675497458", url: "https://www.eventbrite.com/e/tech-on-tap-january-2026-tickets-2007675497458" }
     # Muted background loop behind the hero (clips from "Alpha Boyd Innovation Center 2").
     background:
       poster: ../assets/images/tech-on-tap/hero-video-poster.jpg

@@ -9,5 +9,8 @@ ongoing: "Back in January 2027"
 description: "Tech on Tap is a monthly community gathering to connect with Columbia’s tech scene and learn from pros who have built, scaled, and exited successful companies."
 image: ../../assets/images/events/tech-on-tap.jpg
 imageAlt: "Tech on Tap"
+next: { start: "2027-01-21T17:00", end: "2027-01-21T18:30" }
 actions:
+  - label: "Register"
+    eventbrite: { id: "2007675497458", url: "https://www.eventbrite.com/e/tech-on-tap-january-2026-tickets-2007675497458" }
   - { label: "Learn more", href: /tech-on-tap }
