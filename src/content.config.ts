@@ -417,8 +417,12 @@ const techOnTap = defineCollection({
 				/** The next session, for search engines (not shown on the page). Leave out while Tech on Tap is paused. */
 				start: localDateTime.optional(),
 				end: localDateTime.optional(),
-				/** The Register button in the "Tech on Tap is for you if" box. `url` is the fallback without JavaScript. Leave out to hide the button. */
+				/** The Register button in the hero and the "Tech on Tap is for you if" box. `url` is the fallback without JavaScript. Leave out to hide the button. */
 				register: z.object({ label: z.string(), eventbrite: z.object({ id: z.string(), url: z.url() }) }).optional(),
+				/** Upcoming-session section under the hero, e.g. "January Tech on Tap" (date and time from start/end). Shown until `end` has passed. */
+				next: z
+					.object({ heading: z.string(), speaker: z.string().optional(), image: image().optional(), imageAlt: z.string().optional() })
+					.optional(),
 				/** Muted looping video behind the title. Files in public/video/; `poster` shows until it plays. */
 				background: z.object({
 					poster: image(),

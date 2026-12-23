@@ -1,0 +1,140 @@
+---
+/**
+ * The upcoming session ("January Tech on Tap"), between the hero and the past
+ * sessions. A photo on the left; on the right the date, the heading,
+ * time, an optional speaker line, the place and the Register button
+ * (Eventbrite checkout). Photo above the text on narrow screens. The page
+ * shows it only while the session's end time is still ahead.
+ */
+import { Image } from 'astro:assets';
+import { site } from '../../config/site';
+import { longDateTime } from '../../lib/event-dates';
+import RegisterButton from './RegisterButton.astro';
+
+interface Props {
+	heading: string;
+	start: string;
+	end: string;
+	/** e.g. the speaker's name and company, once booked. */
+	speaker?: string;
+	image?: ImageMetadata;
+	imageAlt?: string;
+	register?: { label: string; eventbrite: { id: string; url: string } };
+	eventTitle: string;
+}
+
+const { heading, start, end, speaker, image, imageAlt = '', register, eventTitle } = Astro.props;
+const { date, time } = longDateTime(start, end);
+const place = `${site.name}, ${site.address.streetAddress}`;
+---
+
+<section class="next" aria-labelledby="next-heading">
+	<div class="container">
+		<div class:list={['next__card', { 'next__card--photo': image }]}>
+			{
+				image && (
+					<div class="next__media">
+					<Image
+						class="next__photo"
+						src={image}
+						alt={imageAlt}
+						widths={[480, 720, 960, 1024]}
+						sizes="(min-width: 56rem) 34rem, calc(100vw - 2 * var(--gutter))"
+						loading="lazy"
+					/>
+					</div>
+				)
+			}
+			<div class="next__body">
+				<p class="next__date"><time datetime={start}>{date}</time></p>
+				<h2 id="next-heading">{heading}</h2>
+				<p class="next__when">{time}</p>
+				{speaker && <p class="next__speaker">{speaker}</p>}
+				<p class="next__place">{place}</p>
+				{register && <RegisterButton {...register} eventTitle={eventTitle} />}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.next {
+		padding-block: clamp(3rem, 6vw, 5.45rem) 0;
+		color: var(--color-text);
+	}
+
+	.next__card {
+		display: grid;
+		overflow: hidden;
+		border-radius: 8px;
+		background: var(--color-mint);
+	}
+
+	/* Photo above the text: a landscape crop around the speaker and screen. */
+	.next__card :global(.next__photo) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		object-position: 50% 58%;
+	}
+
+	.next__body {
+		display: grid;
+		align-content: center;
+		justify-items: start;
+		gap: 0.5rem;
+		padding: clamp(1.5rem, 4vw, 3.5rem);
+	}
+
+	h2 {
+		font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+		font-weight: 500;
+		line-height: 1.05;
+	}
+
+	/* Date, time, speaker and place all share one style; only the heading stands out. */
+	.next__date,
+	.next__when,
+	.next__speaker,
+	.next__place {
+		font-size: clamp(1.05rem, 1rem + 0.25vw, 1.25rem);
+		font-weight: 400;
+		line-height: 1.5;
+	}
+
+	.next__body :global(.register-btn) {
+		justify-self: stretch;
+		min-height: 3.5rem;
+		margin-top: 1.25rem;
+		border: 1px solid var(--color-black); /* as on the site's other green buttons on light backgrounds */
+	}
+
+	@media (min-width: 30rem) {
+		.next__body :global(.register-btn) {
+			justify-self: start;
+			min-width: 16.25rem;
+		}
+	}
+
+	/* Side by side: the photo shows taller, filling the card's height. */
+	@media (min-width: 56rem) {
+		.next__card--photo {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+		}
+
+		/* The text sets the card's height; the photo fills its half. */
+		.next__media {
+			position: relative;
+			min-height: 26rem;
+		}
+
+		.next__card--photo :global(.next__photo) {
+			position: absolute;
+			inset: 0;
+			height: 100%;
+			aspect-ratio: auto;
+			object-position: 50% 62%;
+		}
+	}
+</style>

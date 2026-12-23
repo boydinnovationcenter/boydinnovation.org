@@ -14,10 +14,18 @@ techOnTap:
     # - start / end: Eastern time, 24-hour clock. Not shown on the page; tells search
     #   engines when the session is.
     # - register: the Eventbrite event (the id is the number at the end of the link).
-    #   Shows the Register button in the "Tech on Tap is for you if" box.
-    # January 2027 session (speaker not announced yet).
+    #   Shows the Register button in the hero and in the "Tech on Tap is for you if" box.
+    # - next: the upcoming-session section under the hero. The date and time come
+    #   from start / end. Change the month in `heading` for each session. Add `speaker:` (e.g. "Speaker Name, Company") once one is
+    #   booked. `image` / `imageAlt`: the photo beside it (in src/assets/images/tech-on-tap/).
+    # The hero's Register button and the Next section disappear on their own once
+    # `end` has passed.
     start: "2027-01-21T17:00"
     end: "2027-01-21T18:30"
+    next:
+      heading: "January Tech on Tap"
+      image: ../assets/images/tech-on-tap/next-session.jpg
+      imageAlt: "A standing crowd under string lights watching Duke Hartman present at Tech on Tap at the Boyd Innovation Center"
     register:
       label: "REGISTER NOW"
       eventbrite: { id: "2007675497458", url: "https://www.eventbrite.com/e/tech-on-tap-january-2026-tickets-2007675497458" }

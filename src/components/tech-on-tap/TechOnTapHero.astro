@@ -9,6 +9,7 @@
 import { Image } from 'astro:assets';
 import BackgroundVideoControl from '../BackgroundVideoControl.astro';
 import CtaButton from '../CtaButton.astro';
+import RegisterButton from './RegisterButton.astro';
 
 interface Props {
 	heading: string;
@@ -17,9 +18,13 @@ interface Props {
 	/** Button beside the title, e.g. More Events. */
 	cta?: { label: string; href: string };
 	background: { poster: ImageMetadata; small: string; large: string };
+	/** Eventbrite Register button for the next session, above `cta`. */
+	register?: { label: string; eventbrite: { id: string; url: string } };
+	/** Event name for screen readers on the Register button. */
+	eventTitle?: string;
 }
 
-const { heading, subheading, cta, background } = Astro.props;
+const { heading, subheading, cta, background, register, eventTitle = heading } = Astro.props;
 ---
 
 <section class="tot-hero" aria-labelledby="page-title">
@@ -45,9 +50,10 @@ const { heading, subheading, cta, background } = Astro.props;
 			{subheading && <p class="tot-hero__sub">{subheading}</p>}
 		</div>
 		{
-			cta && (
+			(register || cta) && (
 				<div class="tot-hero__actions">
-					<CtaButton variant="primary" label={cta.label} href={cta.href} />
+					{register && <RegisterButton {...register} eventTitle={eventTitle} />}
+					{cta && <CtaButton variant={register ? 'glass' : 'primary'} label={cta.label} href={cta.href} />}
 				</div>
 			)
 		}
@@ -135,9 +141,11 @@ const { heading, subheading, cta, background } = Astro.props;
 	.tot-hero__actions {
 		flex: 0 1 16.25rem;
 		display: grid;
+		gap: 0.625rem;
 	}
 
-	.tot-hero__actions :global(.btn) {
+	.tot-hero__actions :global(.btn),
+	.tot-hero__actions :global(.register-btn) {
 		min-height: 3.5rem;
 		border-radius: 6px;
 		font-size: 0.875rem;

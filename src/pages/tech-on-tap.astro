@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import EventbriteCheckout from '../components/EventbriteCheckout.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
+import NextSession from '../components/tech-on-tap/NextSession.astro';
 import PastSessions from '../components/tech-on-tap/PastSessions.astro';
 import TechOnTapAbout from '../components/tech-on-tap/TechOnTapAbout.astro';
 import TechOnTapHero from '../components/tech-on-tap/TechOnTapHero.astro';
@@ -16,6 +17,8 @@ const { seo, hero, past, about, photos } = entry.data;
 
 const pageUrl = `${site.url}/tech-on-tap`;
 const eventName = 'Tech on Tap';
+/** True while the session in the content file is still ahead (no end date counts as ahead). */
+const upcoming = !hero.end || eventStatus(hero.end) === 'upcoming';
 const eventImage = await getImage({ src: hero.background.poster, width: 1200, format: 'jpeg' });
 
 const structuredData = {
@@ -52,7 +55,19 @@ const structuredData = {
 
 <BaseLayout title={seo.title} description={seo.description} ogImage={seo.ogImage}>
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-	<TechOnTapHero heading={hero.heading} subheading={hero.subheading} cta={hero.cta} background={hero.background} />
+	<TechOnTapHero
+		heading={hero.heading}
+		subheading={hero.subheading}
+		cta={hero.cta}
+		background={hero.background}
+		register={upcoming ? hero.register : undefined}
+		eventTitle={eventName}
+	/>
+	{
+		upcoming && hero.next && hero.start && hero.end && (
+			<NextSession {...hero.next} start={hero.start} end={hero.end} register={hero.register} eventTitle={eventName} />
+		)
+	}
 	<PastSessions {...past} />
 	<TechOnTapAbout {...about} register={hero.register} eventTitle={eventName} />
 	<PhotoStrip photos={photos} />
