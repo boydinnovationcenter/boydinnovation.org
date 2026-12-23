@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/images/brand/logo-wide-one-color.png';
-import { footerNav, site, socialLinks } from '../config/site';
+import { footerNav, legalLinks, site, socialLinks } from '../config/site';
 import NewsletterSignup from './NewsletterSignup.astro';
 import SocialIcon from './SocialIcon.astro';
 ---
@@ -53,6 +53,17 @@ import SocialIcon from './SocialIcon.astro';
 	</nav>
 
 	<div class="site-footer__legal">
+		<nav aria-label="Policies">
+			<ul class="site-footer__policies" role="list">
+				{
+					legalLinks.map((link) => (
+						<li>
+							<a href={link.href}>{link.label}</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
 		<p>
 			Boyd Innovation Center is a registered dba of GrowCo Columbia, Inc., a registered South Carolina
 			501(c)(3) nonprofit organization.
@@ -140,6 +151,22 @@ import SocialIcon from './SocialIcon.astro';
 		padding-top: var(--space-4);
 		text-align: center;
 		line-height: 2;
+	}
+
+	/* Policy links: one row that wraps, centered like the lines below it. */
+	.site-footer__policies {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.25rem var(--space-4);
+		padding: 0;
+		list-style: none;
+	}
+
+	/* At least 24px tall to tap (WCAG 2.5.8). */
+	.site-footer__policies a {
+		display: inline-block;
+		padding-block: 0.25rem;
 	}
 
 	@media (min-width: 48rem) {

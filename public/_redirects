@@ -370,8 +370,7 @@
 /events/veteran-entrepreneurship-workshop/ /events 301
 
 # --- Post-launch additions ---
-/rules-and-regulations /terms-and-conditions 301
-/rules-and-regulations/ /terms-and-conditions 301
+# /rules-and-regulations used to redirect to /terms-and-conditions; it's its own page again (2026-12-23).
 
 # --- Sitemap ---
 # Squarespace's sitemap was /sitemap.xml, which Search Console has on file. Serve the

@@ -735,6 +735,8 @@ const legal = defineCollection({
 		seoTitle: z.string(),
 		/** Search-result snippet. */
 		description: z.string(),
+		/** "Last updated" date shown under the headline. Change it whenever the text changes. */
+		updated: z.string().optional(),
 	}),
 });
 

@@ -1,7 +1,9 @@
 ---
 /**
- * Legal pages: /terms-and-conditions, /privacy. One Markdown file per page in
- * src/content/legal/; the file name is the URL.
+ * Policy pages: /terms-and-conditions, /rules-and-regulations,
+ * /data-communications-agreement and /privacy. One Markdown file per page in
+ * src/content/legal/; the file name is the URL. Old versions are kept (not
+ * published) in src/content/legal/archive/.
  */
 import type { GetStaticPaths } from 'astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
@@ -33,7 +35,10 @@ const structuredData = {
 <BaseLayout title={`${data.seoTitle} | Boyd Innovation`} description={data.description} ogImage={`${site.url}/og/boyd-innovation-logo.png`}>
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 	<article class="legal" style={`--longest-word: ${longestWord}`}>
-		<header class="legal__header"><h1>{data.title}</h1></header>
+		<header class="legal__header">
+			<h1>{data.title}</h1>
+			{data.updated && <p class="legal__updated">Last updated: {data.updated}</p>}
+		</header>
 		<div class="legal__body prose">
 			<Content />
 		</div>
@@ -63,6 +68,10 @@ const structuredData = {
 		font-size: min(var(--text-hero), 100cqi / (var(--longest-word) * 0.6));
 		font-weight: 500;
 		line-height: 1.3;
+		text-align: center;
+	}
+	.legal__updated {
+		margin-top: 0.75rem;
 		text-align: center;
 	}
 	.legal__body {

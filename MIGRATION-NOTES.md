@@ -148,6 +148,23 @@ Small-screen check: 320, 390, 768, 1024 and 1440px with no horizontal scroll.
 8. **HubSpot "Program Interest" form names don't match the page:** the form offers "Product Seminar", "Growth Seminar", "Stage-Based Mastermind Groups" and "Advisor Office Hours", but the page says Product Jam, Growth Jam, Stage Based Peer Groups and Advisor Fridays. This needs updating in HubSpot.
 9. **Stage label contrast** (see question 1): the green "ECOSYSTEM ENGAGEMENT" heading and the white-on-blue badges have the same contrast issue as the homepage labels.
 
+## Policy pages (2026-12-23, from Sam's "BIC policy pages: text for the website", Dec 23, 2026)
+
+**Not live. Nothing goes live until Sam approves the text, and all four go live together.**
+
+- New text, word for word from Sam's doc, for /terms-and-conditions and /privacy (replacing the live text). Two new pages: /rules-and-regulations (the 301 to Terms & Conditions in `public/_redirects` is removed) and /data-communications-agreement. Same template as the existing legal pages ([legal].astro).
+- "Last updated" sits directly under each headline (new `updated` field). Set to "December 23, 2026", the day all four went live.
+- The "Address: boydinnovation.org/…" lines in the doc aren't shown on the pages; the address is the page's URL. Ask Sam if they should be shown.
+- Addresses mentioned in the text (the other policy pages, community@) are links. The footer has a new row linking all four pages (`legalLinks` in site.ts), above the nonprofit lines; links are padded to 24px tall.
+- Old versions kept in `src/content/legal/archive/` (not published): Terms as live from 2026-11-30, Privacy "Last updated May 28, 2026". The original Rules and Regulations text from before the redirect wasn't in this project, so there's no archived copy of it.
+- **Ad tracking check (doc item 9), done 2026-12-23 by loading boydinnovation.org and recording network requests:** the **LinkedIn Insight Tag** runs (partner IDs 7841314 and 7872946; requests to px.ads.linkedin.com) and **Google Ads** runs (AW-18304813097: remarketing/view-through conversion requests to googleads.g.doubleclick.net, plus the newsletter conversion). HubSpot's ad pixel loader (js.hsadspixel.net) loads too. **Meta/Facebook does not run** (no requests to facebook.net, no `fbq`). The new Privacy Policy names neither LinkedIn nor Google Ads, and says BIC doesn't share information for marketing. **Sam must be told before the policy goes live**, per the doc.
+- **Sam's reply (via Kennedy, 2026-12-23): "Go ahead and make changes as needed … please do fix anything that's off."** Changes made to Sam's text:
+  - Privacy: "How We Collect It" now lists HubSpot tracking code, Google Ads and the LinkedIn Insight Tag; "How We Use It" adds measuring ads and showing BIC ads to past visitors; "Information Sharing" replaces "We do not sell or share your personal information with third parties for marketing or promotional purposes" with "We do not sell your personal information" plus a paragraph naming Google Ads and the LinkedIn Insight Tag; "Your Choices" adds a line on blocking cookies and managing ad settings. If a Meta Pixel is turned on later, add Meta to those spots.
+  - Terms: the opening now names GrowCo Columbia, Inc. d/b/a Boyd Innovation Center (as the other pages do) and defines "Premises" and "Services", which the Terms used without defining.
+  - Data and Communications: "the following Terms" → "the following terms" (so it isn't read as the Terms & Conditions page); "attorney’s fees" → "attorneys’ fees" to match the Terms.
+  - Rules: "You"/"Your" in the middle of sentences made lowercase, as in the rest of the page (no defined term "You").
+  - **Not changed, flagged:** the Data and Communications agreement names Richland County courts; the Terms name South Carolina law but no court. Adding a venue to the Terms would be a legal change for Sam to decide.
+
 ## Space (`/space`)
 
 Reference: live site captured 2026-10-27 at 1440, 1024, 768 and 390px. Title, meta description, canonical and social tags are copied exactly. Section anchors are kept: `#coworkingplans`, `#officerentals`, `#conferencerooms`, `#eventspace`, `#virtualtour`. The homepage links to the first four.

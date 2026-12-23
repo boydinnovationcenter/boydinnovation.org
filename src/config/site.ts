@@ -63,6 +63,14 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
 	},
 ];
 
+/** Policy pages, linked in the footer. Signed member agreements cite these addresses: don't change them. */
+export const legalLinks: NavLink[] = [
+	{ label: 'Terms & Conditions', href: '/terms-and-conditions' },
+	{ label: 'Rules and Regulations', href: '/rules-and-regulations' },
+	{ label: 'Data and Communications Services Agreement', href: '/data-communications-agreement' },
+	{ label: 'Privacy Policy', href: '/privacy' },
+];
+
 export const socialLinks = [
 	{ network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/boydinnovationcenter' },
 	{ network: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/boydinnovationcenter/' },
