@@ -800,6 +800,11 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 
 - Kennedy asked for an "Apply for BIC Programming" button in the Programs page hero, opening the same HubSpot Program Interest pop-up as the program cards. It's the green button, first; BOOK A TOUR moves beside it as a lighter (glass) button so there aren't two green buttons. Content: `hero.applyCta` in programs.yaml. Checked at 320, 375, 768 and 1440 (no sideways scrolling; the buttons wrap onto two lines on narrow phones).
 
+## Programs page: Traction dates and Founder Jams (2026-12-28, post-launch)
+
+- Kennedy asked for Spring 2027 dates on Customer Discovery (was January 2027) and the Jams (were March 2027), and for Product Jam and Growth Jam to be one "Founder Jams" card. No new wording: the card keeps both existing descriptions as two paragraphs (Product Jam first) with the same APPLY and LEARN MORE buttons. Checked at 320, 375, 768 and 1440 (one h1, no sideways scrolling).
+- Not changed: the homepage "From idea to $100K" Traction row still lists Product Jam and Growth Jam separately (`home.yaml`).
+
 ## Carolina Ventures: spring 2027 schedule (2026-12-15, post-launch)
 
 - Heading now "Carolina Ventures Spring Cohort Schedule", with 7 boxes from the Faber spring calendar, chosen with Kennedy: Jan 20 Spring Cohort Kickoff; Feb 3 Faber Speaker Series: Billy Paynter, EquiTrack; Feb 17 National Entrepreneurship Week; Mar 3 Cohort Meeting; Mar 5 Proving Ground Applications Due; Mar 17 AI Workshop, Part 1; Apr 23 Proving Ground. Date and label only (no times or places), as before.
