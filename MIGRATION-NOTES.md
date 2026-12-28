@@ -802,7 +802,7 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 
 ## Programs page: Traction dates and Founder Jams (2026-12-28, post-launch)
 
-- Kennedy asked for Spring 2027 dates on Customer Discovery (was January 2027) and the Jams (were March 2027), and for Product Jam and Growth Jam to be one "Founder Jams" card. No new wording: the card keeps both existing descriptions as two paragraphs (Product Jam first) with the same APPLY and LEARN MORE buttons. Checked at 320, 375, 768 and 1440 (one h1, no sideways scrolling).
+- Kennedy asked for Spring 2027 dates on Customer Discovery (was January 2027; then renamed "Customer Discovery Labs" in the card title and description) and the Jams (were March 2027), and for Product Jam and Growth Jam to be one "Founder Jams" card. No new wording: the card keeps both existing descriptions as two paragraphs (Product Jam first) with the same APPLY and LEARN MORE buttons. Checked at 320, 375, 768 and 1440 (one h1, no sideways scrolling).
 - Not changed: the homepage "From idea to $100K" Traction row still lists Product Jam and Growth Jam separately (`home.yaml`).
 
 ## Carolina Ventures: spring 2027 schedule (2026-12-15, post-launch)
