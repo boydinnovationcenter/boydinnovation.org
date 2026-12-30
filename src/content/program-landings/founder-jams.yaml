@@ -1,0 +1,74 @@
+# Founder Jams landing page (/founder-jams), dark "glass" template.
+# Copy: "Program landing page copy" doc, Dec 30, 2026, arranged into the
+# template's sections. See CONTENT.md ("Program landing pages").
+# DRAFT: still to confirm (from the doc): stage requirement, AI tool requirements
+# (Innovate Charlotte's version requires Claude Pro), cost and location, partner credit wording.
+# Photos: the hero is Kennedy's; the other two are site stand-ins.
+
+draft: true
+
+seo:
+  title: "Founder Jams | One-Day Startup Workshop in Columbia, SC"
+  description: "Stuck on a problem in your startup? Spend a day working on it with a coach and AI tools at a Founder Jam from the Boyd Innovation Center."
+
+hero:
+  eyebrow: "Spring 2027"
+  name: "Founder Jams"
+  intro: "A Founder Jam is a one-day working session for startup founders in Columbia, SC. You’ll come in with one problem and work on it with a coach and AI tools. By the end of the day, you’ll have something you can test or start using."
+  image: ../../assets/images/program-pages/mentor-table.jpg
+  alt: "Three people talk around a table with a laptop and notebook during a working session"
+  position: "60% 45%"
+  apply: { label: "Apply for a Founder Jam", hubspotCta: programInterest }
+  # Second button (glass). "#audience" jumps down to the "Who should apply" boxes.
+  secondary: { label: "Who it’s for", href: "#audience" }
+
+statement: "**Bring one problem.** Spend the day working on it."
+
+# The program details, as short labels.
+highlights:
+  - "One day"
+  - "In person, with a coach"
+  - "Boyd Innovation Center"
+  - "Free"
+
+# "What you'll do", one paragraph per step.
+about:
+  paragraphs:
+    - "**Pick your focus.** You’ll start with your problem, what you know about it, and what you’re only guessing."
+    - "**Build something.** You’ll use AI tools to make something you can try, such as a prototype, a landing page, or a marketing campaign. Your coach will ask hard questions along the way."
+    - "**Share it.** You’ll show the group what you made and what you learned."
+    - "**Plan what’s next.** You’ll set goals for the next two days, two weeks, and two months."
+  image: ../../assets/images/about/community.jpg
+  alt: "A crowd talking under the curved wood trusses and string lights at the Boyd Innovation Center"
+  position: "62% 50%"
+
+audience:
+  heading: "Who should apply"
+  intro: "A Founder Jam is a good fit if:"
+  columns:
+    - text: "You have a product, or an early version of one."
+    - text: "You’ve already talked with real customers."
+    - text: "You can name the problem you’re stuck on. Maybe you have some users, but growth has stalled."
+    - text: "You can set aside a full day to work on it."
+
+outcomes:
+  heading: "What you’ll leave with"
+  items:
+    - "Something you made that day and can test or use"
+    - "A clearer idea of what’s working and what you still need to find out"
+    - "A short plan for the next two months"
+  image: ../../assets/images/startup-sprint/strip-2.jpg
+  alt: "A founder smiling during a team session by a whiteboard at the Boyd Innovation Center"
+  position: "45% 40%"
+
+faq:
+  - question: "What kind of problem can I bring?"
+    answer: "Bring a problem with your product or your growth. You could test a new feature, fix confusing messaging, or work on finding more customers. It helps to be specific."
+  - question: "Will I listen to presentations all day?"
+    answer: "No. You’ll spend the day working on your own startup."
+  - question: "Is a Founder Jam an accelerator?"
+    answer: "No. It’s a one-day workshop, and there’s no multiweek commitment."
+  - question: "Can I come with only an idea?"
+    answer: "Founder Jams work best once you have a product and have talked with customers. If you’re earlier than that, start with [Customer Discovery Labs](/customer-discovery-labs) or the Idea to Direction Workshop."
+
+partner: "Innovate Charlotte"

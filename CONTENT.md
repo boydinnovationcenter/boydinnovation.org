@@ -291,7 +291,7 @@ The Apply buttons on Deep Dive and Carolina Ventures open HubSpot pop-up forms. 
 
 ## Program landing pages (Customer Discovery Labs, Founder Jams, The Lighthouse)
 
-Every program landing page uses the same template, so you only write the words. Each page is one file in **`src/content/program-pages/`**, and the file name is the address:
+Every program landing page uses the same dark template, so you only write the words. Each page is one file in **`src/content/program-landings/`**, and the file name is the address:
 
 | Page | File |
 |---|---|
@@ -299,14 +299,25 @@ Every program landing page uses the same template, so you only write the words. 
 | /founder-jams | `founder-jams.yaml` |
 | /startstak-lighthouse | `startstak-lighthouse.yaml` |
 
-Each file has the sections in page order: `seo` (search title and snippet, not shown on the page), `hero` (eyebrow, name, tagline, intro paragraphs, photo), `details` (the facts list and the Apply button), `who`, `steps`, `leaveWith`, `faq` and `partner`. In any text you can use `**bold**`, `*italic*` and `[link text](/page)`.
+Each file lists the sections in page order. In any text you can use `**bold**`, `*italic*` and `[link text](/page)`.
 
-- **Who should apply** can be one list (`intro` and `items`, shown beside a photo) or two side-by-side cards (`options`, as on The Lighthouse).
+| Section | What it is |
+|---|---|
+| `seo` | Search title and snippet. Not shown on the page. |
+| `hero` | The glass card: small green `eyebrow`, the program `name`, an `intro` paragraph, and two buttons. `apply` is the green button. `secondary` is the glass button; `href: "#audience"` makes it jump to "Who should apply". Plus the photo (`image`, `alt`, `position`). |
+| `statement` | The big centered sentence under the hero. Put the words to highlight in `**bold**`. |
+| `highlights` | The short green labels under the statement (e.g. One day, Free). |
+| `about` | The paragraphs beside the second photo. Optional `items` adds a bulleted list after them. On wide screens the photo moves down beside the text as you scroll. |
+| `audience` | "Who should apply": a `heading`, an optional `intro` line, and one numbered box per entry under `columns`. A box can end with a bulleted list (`items`). Two, three or four boxes all lay out neatly. |
+| `outcomes` | "What you'll leave with": a list beside the angled photo. An item can have its own sub-list: write it as `text:` plus `items:` (see The Lighthouse). |
+| `faq` | Optional "Common questions" at the bottom. Each has a `question` and an `answer`. Google also reads these. Leave it out and the section disappears (as on Customer Discovery Labs). |
+| `partner` | Optional. Shows "Offered in partnership with …" beside the questions. |
+
+- **Photos:** put new photos in `src/assets/images/program-pages/` and point `image` at them. Always write `alt` text that says what's in the photo (no names needed). `position` picks which part of the photo stays in view when it's cropped: `"50% 50%"` is the center; lower the second number to show more of the top.
 - **Apply buttons** open the HubSpot Program Interest pop-up (`hubspotCta: programInterest`). To link to a form instead, replace that with `href: "https://…"`.
 - **Draft pages:** `draft: true` keeps a page out of Google and the sitemap. Change it to `draft: false` once the page is approved.
-- **"Find the right program"** at the bottom is shared by every program page. Edit it once in **`src/content/program-finder.yaml`**; the page you're on is marked "You're here" automatically.
 
-**To add a new program page:** copy one of the files in `src/content/program-pages/` and rename it to the new address (e.g. `new-program.yaml`), then copy `src/pages/founder-jams.astro` to `src/pages/new-program.astro` and change `founder-jams` inside it to `new-program`. Add a row for it in `program-finder.yaml` if it should appear there.
+**To add a new program page:** copy one of the files in `src/content/program-landings/` and rename it to the new address (e.g. `new-program.yaml`), then copy `src/pages/founder-jams.astro` to `src/pages/new-program.astro` and change `founder-jams` inside it to `new-program`.
 
 ## Policy pages (Terms, Rules, Data and Communications, Privacy)
 

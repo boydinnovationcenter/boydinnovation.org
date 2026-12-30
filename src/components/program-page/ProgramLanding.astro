@@ -4,7 +4,8 @@
  * Customer Discovery Labs mockup, 2026-12-30). All copy comes from
  * src/content/program-landings/<id>.yaml; the file name is the URL.
  * Sections: hero (glass card + photo), statement, highlights, about,
- * who it's for, what you leave with. No client-side JavaScript.
+ * who it's for, what you leave with, and (optional) common questions.
+ * No client-side JavaScript: the questions use <details>.
  */
 import { getImage, Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
@@ -22,13 +23,15 @@ interface Props {
 const { id } = Astro.props;
 const entry = await getEntry('programLandings', id);
 if (!entry) throw new Error(`Missing program page: src/content/program-landings/${id}.yaml`);
-const { draft, seo, hero, statement, highlights, about, audience, outcomes } = entry.data;
+const { draft, seo, hero, statement, highlights, about, audience, outcomes, faq, partner } = entry.data;
+
+// Plain text for structured data: drops **bold** markers and keeps link text.
+const plain = (s: string) => s.replace(/\*+/g, '').replace(/\[(.+?)\]\([^)]+\)/g, '$1');
 
 // The green-and-blue glow behind the hero and the "who it's for" section.
 const glow = await getImage({ src: glowBg, width: 1920, format: 'webp', quality: 70 });
 
-const structuredData = {
-	'@context': 'https://schema.org',
+const breadcrumbs = {
 	'@type': 'BreadcrumbList',
 	itemListElement: [
 		{ '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
@@ -36,6 +39,23 @@ const structuredData = {
 		{ '@type': 'ListItem', position: 3, name: hero.name, item: `${site.url}/${id}` },
 	],
 };
+// FAQPage only when the page shows questions.
+const structuredData = faq?.length
+	? {
+			'@context': 'https://schema.org',
+			'@graph': [
+				breadcrumbs,
+				{
+					'@type': 'FAQPage',
+					mainEntity: faq.map((f) => ({
+						'@type': 'Question',
+						name: f.question,
+						acceptedAnswer: { '@type': 'Answer', text: plain(f.answer) },
+					})),
+				},
+			],
+		}
+	: { '@context': 'https://schema.org', ...breadcrumbs };
 ---
 
 <BaseLayout
@@ -99,13 +119,23 @@ const structuredData = {
 			</div>
 			<div class="pl-about__text">
 				{about.paragraphs.map((p) => <p set:html={md(p)} />)}
+				{about.items && (
+					<ul class="pl-list" role="list">
+						{about.items.map((t) => (
+							<li>
+								<span set:html={md(t)} />
+							</li>
+						))}
+					</ul>
+				)}
 			</div>
 		</section>
 
 		<section id="audience" class="pl-audience" aria-labelledby="audience-heading">
 			<div class="pl-wrap">
 				<h2 id="audience-heading" class="pl-h2">{audience.heading}</h2>
-				<div class="pl-audience__cols">
+				{audience.intro && <p class="pl-audience__intro" set:html={md(audience.intro)} />}
+				<div class="pl-audience__cols" data-cols={Math.min(audience.columns.length, 4)}>
 					{
 						audience.columns.map((c) => (
 							<div>
@@ -113,7 +143,9 @@ const structuredData = {
 								{c.items && (
 									<ul>
 										{c.items.map((t) => (
-											<li set:html={md(t)} />
+											<li>
+												<span set:html={md(t)} />
+											</li>
 										))}
 									</ul>
 								)}
@@ -128,7 +160,24 @@ const structuredData = {
 			<h2 id="outcomes-heading" class="pl-h2">{outcomes.heading}</h2>
 			<div class="pl-outcomes__grid">
 				<ul class="pl-outcomes__list" role="list">
-					{outcomes.items.map((t) => <li set:html={md(t)} />)}
+					{outcomes.items.map((t) =>
+						typeof t === 'string' ? (
+							<li>
+								<span set:html={md(t)} />
+							</li>
+						) : (
+							<li>
+								<div>
+									<span set:html={md(t.text)} />
+									<ul class="pl-sublist" role="list">
+										{t.items.map((i) => (
+											<li set:html={md(i)} />
+										))}
+									</ul>
+								</div>
+							</li>
+						),
+					)}
 				</ul>
 				<div class="pl-outcomes__media">
 					<Image
@@ -142,6 +191,30 @@ const structuredData = {
 				</div>
 			</div>
 		</section>
+
+		{
+			faq?.length && (
+				<section class="pl-wrap pl-faq" aria-labelledby="faq-heading">
+					<div>
+						<h2 id="faq-heading" class="pl-h2">Common questions</h2>
+						{partner && <p class="pl-faq__partner">Offered in partnership with {partner}.</p>}
+					</div>
+					<div class="pl-faq__list">
+						{faq.map((f) => (
+							<details>
+								<summary>
+									<span class="pl-faq__marker" aria-hidden="true">
+										&gt;
+									</span>
+									<h3>{f.question}</h3>
+								</summary>
+								<p set:html={md(f.answer)} />
+							</details>
+						))}
+					</div>
+				</section>
+			)
+		}
 	</div>
 </BaseLayout>
 
@@ -308,8 +381,9 @@ const structuredData = {
 
 	/* The ">" marker used for lists across the site. */
 	.pl-highlights li::before,
-	.pl-outcomes__list li::before,
-	.pl-audience__cols li::before {
+	.pl-outcomes__list > li::before,
+	.pl-audience__cols li::before,
+	.pl-list li::before {
 		content: '>';
 		flex: none;
 		font-family: var(--font-display);
@@ -381,11 +455,31 @@ const structuredData = {
 		color: rgb(236 246 242 / 0.85);
 	}
 
-	/* Three across when there's room; otherwise one per row (never 2 + 1). */
+	/* One box per row on phones. Two or four boxes go two across on tablets.
+	   On wide screens they all sit in one row (up to four). Three boxes never
+	   show as 2 + 1. */
+	@media (min-width: 40rem) {
+		.pl-audience__cols:is([data-cols='2'], [data-cols='4']) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
 	@media (min-width: 56rem) {
-		.pl-audience__cols {
+		.pl-audience__cols[data-cols='3'] {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
+	}
+
+	@media (min-width: 64rem) {
+		.pl-audience__cols[data-cols='4'] {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	.pl-audience__intro {
+		margin: 1rem 0 0;
+		font-size: var(--text-base);
+		line-height: var(--leading-body);
 	}
 
 	.pl-audience__cols > div {
@@ -451,7 +545,7 @@ const structuredData = {
 		border-top: 1px solid rgb(236 246 242 / 0.2);
 	}
 
-	.pl-outcomes__list li {
+	.pl-outcomes__list > li {
 		display: flex;
 		gap: 0.75rem;
 		padding: 1rem 0;
@@ -482,5 +576,133 @@ const structuredData = {
 			aspect-ratio: 3 / 2;
 		}
 
+	}
+
+	/* Optional bulleted list after the about paragraphs. */
+	.pl-list {
+		margin: 1em 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.pl-list li {
+		display: flex;
+		gap: 0.75rem;
+	}
+
+	.pl-list li + li {
+		margin-top: 0.5em;
+	}
+
+	.pl-about__text :global(strong),
+	.pl-outcomes__list :global(strong) {
+		font-weight: 700;
+		color: #fff;
+	}
+
+	/* An outcome with its own list underneath. */
+	.pl-sublist {
+		margin: 0.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.pl-sublist li {
+		position: relative;
+		padding-left: 1rem;
+	}
+
+	.pl-sublist li + li {
+		margin-top: 0.375rem;
+	}
+
+	.pl-sublist li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.75em;
+		width: 0.375rem;
+		height: 1px;
+		background: var(--color-green);
+	}
+
+	/* Common questions (optional) */
+	.pl-faq {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem 4rem;
+		padding-top: clamp(4rem, 8vw, 6.5rem);
+	}
+
+	.pl-faq > div:first-child {
+		flex: 1 1 17rem;
+	}
+
+	.pl-faq__partner {
+		margin: 1.25rem 0 0;
+		font-style: italic;
+		color: rgb(236 246 242 / 0.85);
+	}
+
+	.pl-faq__list {
+		flex: 2.2 1 30rem;
+		min-width: 0;
+		border-top: 1px solid rgb(236 246 242 / 0.2);
+	}
+
+	.pl-faq details {
+		border-bottom: 1px solid rgb(236 246 242 / 0.2);
+	}
+
+	.pl-faq summary {
+		display: flex;
+		gap: 0.875rem;
+		padding: 1.25rem 0;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.pl-faq summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.pl-faq summary:focus-visible {
+		outline: 2px solid var(--color-green);
+		outline-offset: 2px;
+	}
+
+	.pl-faq summary h3 {
+		margin: 0;
+		font-size: 1.25rem;
+		font-weight: 500;
+		line-height: 1.4;
+		color: #fff;
+	}
+
+	.pl-faq__marker {
+		flex: none;
+		font-family: var(--font-display);
+		color: var(--color-green);
+		transition: transform 0.2s;
+	}
+
+	.pl-faq details[open] .pl-faq__marker {
+		transform: rotate(90deg);
+	}
+
+	.pl-faq details > p {
+		margin: 0 0 1.25rem 1.75rem;
+		font-size: var(--text-base);
+		line-height: var(--leading-body);
+	}
+
+	.pl-faq details > p :global(a) {
+		color: var(--color-green);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pl-faq__marker {
+			transition: none;
+		}
 	}
 </style>

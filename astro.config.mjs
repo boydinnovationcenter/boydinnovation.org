@@ -8,11 +8,9 @@ import plusSignRewrites from './src/lib/plus-sign-rewrites.mjs';
 import rehypeBlog from './src/lib/rehype-blog.mjs';
 
 // Program landing pages marked `draft: true` stay out of the sitemap (they're also noindex).
-const draftProgramPages = ['program-pages', 'program-landings'].flatMap((dir) =>
-	readdirSync(`./src/content/${dir}`)
-		.filter((f) => f.endsWith('.yaml') && /^draft:\s*true\b/m.test(readFileSync(`./src/content/${dir}/${f}`, 'utf8')))
-		.map((f) => `/${f.replace(/\.yaml$/, '')}`),
-);
+const draftProgramPages = readdirSync('./src/content/program-landings')
+	.filter((f) => f.endsWith('.yaml') && /^draft:\s*true\b/m.test(readFileSync(`./src/content/program-landings/${f}`, 'utf8')))
+	.map((f) => `/${f.replace(/\.yaml$/, '')}`);
 
 // https://astro.build/config
 export default defineConfig({
