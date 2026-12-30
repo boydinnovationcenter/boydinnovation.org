@@ -12,9 +12,9 @@ hero:
   eyebrow: "Test your assumptions"
   name: "Customer Discovery Labs"
   intro: "Customer Discovery Labs is a hands-on program for early-stage founders who need to understand their customers before making bigger product, sales, or fundraising commitments. Founders learn to conduct unbiased customer interviews, test assumptions, compare opportunities, and decide what to pursue next."
-  image: ../../assets/images/deep-dive/strip-5-session.jpg
-  alt: "Founders in a working session at the Boyd Innovation Center"
-  position: "50% 50%"
+  image: ../../assets/images/program-pages/cdl-whiteboard.jpg
+  alt: "A founder points to notes on a whiteboard while a small group listens from couches and armchairs"
+  position: "45% 40%"
   apply: { label: "Apply", hubspotCta: programInterest }
   # Second button (glass). "#audience" jumps down to the "Who CDL Is For" boxes.
   secondary: { label: "Who it’s for", href: "#audience" }
