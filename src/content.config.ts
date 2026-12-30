@@ -832,7 +832,7 @@ const programLandings = defineCollection({
 				position: z.string().default('50% 50%'),
 				/** Green button. `hubspotCta` opens a HubSpot pop-up; otherwise `href` is a link. */
 				apply: z.object({ label: z.string(), hubspotCta: z.string().optional(), href: z.string().optional() }),
-				/** Second button, a link. */
+				/** Second button (frosted glass), a link. Use "#audience" to jump to the who-it's-for boxes. */
 				secondary: link,
 			}),
 			/** The large centered sentence under the hero. Use **bold** for the highlighted words. */

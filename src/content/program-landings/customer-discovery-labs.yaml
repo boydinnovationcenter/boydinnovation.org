@@ -16,7 +16,8 @@ hero:
   alt: "Founders in a working session at the Boyd Innovation Center"
   position: "50% 50%"
   apply: { label: "Apply", hubspotCta: programInterest }
-  secondary: { label: "All Programs", href: /programs }
+  # Second button (glass). "#audience" jumps down to the "Who CDL Is For" boxes.
+  secondary: { label: "Who it’s for", href: "#audience" }
 
 statement: "**Understand your customers** before making bigger product, sales, or fundraising commitments"
 
