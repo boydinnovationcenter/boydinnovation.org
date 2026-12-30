@@ -87,14 +87,16 @@ const structuredData = {
 		</header>
 
 		<section class="pl-wrap pl-about" aria-label="About the program">
-			<Image
-				src={about.image}
-				alt={about.alt}
-				widths={[480, 720, 960]}
-				sizes="(min-width: 64rem) 30rem, 100vw"
-				class="pl-photo pl-about__photo"
-				style={`object-position: ${about.position}`}
-			/>
+			<div class="pl-about__media">
+				<Image
+					src={about.image}
+					alt={about.alt}
+					widths={[480, 720, 960]}
+					sizes="(min-width: 64rem) 30rem, 100vw"
+					class="pl-photo pl-about__photo"
+					style={`object-position: ${about.position}`}
+				/>
+			</div>
 			<div class="pl-about__text">
 				{about.paragraphs.map((p) => <p set:html={md(p)} />)}
 			</div>
@@ -318,20 +320,30 @@ const structuredData = {
 	.pl-about {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		align-items: stretch;
 		gap: 2.5rem clamp(2.5rem, 5vw, 4rem);
 		padding-top: clamp(1.5rem, 3vw, 2.5rem);
 	}
 
-	.pl-about__photo {
-		flex: 1 1 22rem;
+	/* Side by side, the media column is as tall as the paragraphs. The photo
+	   starts level with the first paragraph, follows the reader down, and stops
+	   level with the last one. Stacked, the column is only as tall as the photo,
+	   so it doesn't move. */
+	.pl-about__media {
+		flex: 0.6 1 18rem;
 		min-width: 0;
+	}
+
+	.pl-about__photo {
+		position: sticky;
+		top: 2rem;
+		width: 100%;
 		aspect-ratio: 3 / 2;
 		height: auto;
 	}
 
 	.pl-about__text {
-		flex: 1.2 1 24rem;
+		flex: 1 1 24rem;
 		min-width: 0;
 		font-size: var(--text-base);
 		line-height: var(--leading-body);
