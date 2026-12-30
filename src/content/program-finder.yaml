@@ -1,0 +1,21 @@
+# "Find the right program" band at the bottom of every program landing page.
+# The page you're on is marked "You're here" automatically (matched by href).
+# See CONTENT.md ("Program landing pages").
+
+programFinder:
+  heading: "Find the right program"
+  rows:
+    - situation: "You aren’t sure who your customer is"
+      program: "Customer Discovery Labs"
+      href: /customer-discovery-labs
+    - situation: "You need to sharpen your idea or write a business plan"
+      program: "The Lighthouse by StartStak"
+      href: /startstak-lighthouse
+    - situation: "You have a product and you’re stuck on one problem"
+      program: "Founder Jams"
+      href: /founder-jams
+    - situation: "You want to turn an idea into a first product"
+      program: "SPARK803"
+      href: "https://www.spark803.com/"
+  note: "Still not sure? Tell us what you’re working on and we’ll point you to a good next step."
+  contact: { label: "Contact Us", href: /contact }

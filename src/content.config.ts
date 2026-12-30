@@ -740,7 +740,77 @@ const legal = defineCollection({
 	}),
 });
 
+/**
+ * Program landing pages (Customer Discovery Labs, Founder Jams, The Lighthouse…).
+ * One file per program in src/content/program-pages/; every page uses the same
+ * template (src/components/program-page/ProgramPage.astro). Each also needs a
+ * three-line file in src/pages/ named for its URL. See CONTENT.md ("Program landing pages").
+ * Text fields accept **bold**, *italic* and [links](/path).
+ */
+const programPages = defineCollection({
+	loader: glob({ pattern: '*.yaml', base: './src/content/program-pages' }),
+	schema: ({ image }) =>
+		z.object({
+			/** true: hidden from search engines and the sitemap. Change to false when the page is approved. */
+			draft: z.boolean().default(true),
+			seo: z.object({ title: z.string(), description: z.string() }),
+			hero: z.object({
+				/** Small green line above the name, e.g. "Spring 2027". */
+				eyebrow: z.string(),
+				name: z.string(),
+				tagline: z.string(),
+				intro: z.array(z.string()),
+				image: image(),
+				alt: z.string(),
+				/** Which part of the photo stays in view when it's cropped, e.g. "50% 40%". */
+				position: z.string().default('50% 50%'),
+			}),
+			details: z.object({
+				items: z.array(z.object({ label: z.string(), value: z.string() })),
+				/** The Apply button. `hubspotCta` opens a HubSpot pop-up; otherwise `href` is a link. */
+				apply: z.object({ label: z.string(), hubspotCta: z.string().optional(), href: z.string().optional() }),
+			}),
+			/** Either one list (`intro` + `items`, shown beside the photo) or two side-by-side `options`. */
+			who: z.object({
+				intro: z.string().optional(),
+				items: z.array(z.string()).optional(),
+				options: z.array(z.object({ heading: z.string(), items: z.array(z.string()) })).optional(),
+				image: image().optional(),
+				alt: z.string().optional(),
+				position: z.string().default('50% 50%'),
+			}),
+			steps: z.object({
+				/** Optional paragraphs before the numbered steps. */
+				intro: z.array(z.string()).default([]),
+				items: z.array(z.object({ title: z.string(), text: z.string() })),
+			}),
+			/** One or more blocks; each can have a bold `lead`, a sentence of `text` and/or a list of `items`. */
+			leaveWith: z.array(
+				z.object({ lead: z.string().optional(), text: z.string().optional(), items: z.array(z.string()).optional() }),
+			),
+			faq: z.array(z.object({ question: z.string(), answer: z.string() })),
+			/** Shown under "Common questions": "Offered in partnership with …". */
+			partner: z.string().optional(),
+		}),
+});
+
+/**
+ * The "Find the right program" band at the bottom of every program landing page.
+ * One entry ("programFinder") in src/content/program-finder.yaml.
+ */
+const programFinder = defineCollection({
+	loader: file('src/content/program-finder.yaml'),
+	schema: z.object({
+		heading: z.string(),
+		rows: z.array(z.object({ situation: z.string(), program: z.string(), href: z.string() })),
+		note: z.string(),
+		contact: link,
+	}),
+});
+
 export const collections = {
+	programPages,
+	programFinder,
 	home,
 	programs,
 	members,

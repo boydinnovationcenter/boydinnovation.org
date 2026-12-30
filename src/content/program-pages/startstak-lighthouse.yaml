@@ -1,0 +1,79 @@
+# The Lighthouse by StartStak landing page (/startstak-lighthouse). See CONTENT.md
+# ("Program landing pages"). Copy: "Program landing page copy" doc, Dec 30, 2026.
+# DRAFT: still to confirm (from the doc): cohort kickoff date (may be summer), how
+# cohort founders are chosen, workshop deadline/format and cohort schedule, StartStak
+# Academy access, cost, partner credit wording. The live Programs page card still
+# says the cohort kicks off February 8.
+
+draft: true
+
+seo:
+  title: "The Lighthouse by StartStak | Business Planning in Columbia, SC"
+  description: "Write a business plan for your startup in 10 weeks with StartStak and the Boyd Innovation Center. Or start with a four-day workshop to sharpen your idea."
+
+hero:
+  eyebrow: "Spring 2027"
+  name: "The Lighthouse by StartStak"
+  tagline: "Turn your idea into a business plan."
+  intro:
+    - "The Lighthouse is a 10-week program that helps startup founders in Columbia, SC, write a full business plan. You’ll use StartStak’s online planning tool and get help from its team."
+    - "Still working out the idea? Start with the Idea to Direction Workshop, which is four one-hour sessions over four days."
+  image: ../../assets/images/space/strip-4-main-space.jpg
+  alt: "The long wood table and glass offices in the Boyd Innovation Center coworking space"
+  position: "50% 50%"
+
+details:
+  items:
+    - { label: "When", value: "Spring 2027, dates coming soon" }
+    - { label: "Idea to Direction Workshop", value: "Four days, one hour a day" }
+    - { label: "The Lighthouse cohort", value: "10 weeks, up to 10 founders" }
+    - { label: "Where", value: "Virtual" }
+    - { label: "Cost", value: "Free" }
+  apply: { label: "Apply Now", hubspotCta: programInterest }
+
+who:
+  options:
+    - heading: "Choose the workshop if:"
+      items:
+        - "You have an idea and need help explaining the problem it solves."
+        - "You aren’t sure who your first customer should be."
+    - heading: "Choose The Lighthouse cohort if:"
+      items:
+        - "You’ve found a real problem and you plan to build a company around it."
+        - "You have open questions about your market, pricing, or how you’ll make money."
+        - "You can work on your plan between weekly sessions for 10 weeks."
+
+steps:
+  intro:
+    - "**In the workshop,** you’ll test your idea with experienced operators, define the problem, and choose a first customer to focus on."
+    - "**In The Lighthouse cohort,** you’ll build your plan in four parts:"
+  items:
+    - title: "Your company:"
+      text: "why it exists and where you want it to go."
+    - title: "Your market:"
+      text: "the problem, your customers, and your competition."
+    - title: "Your fit:"
+      text: "what people say when you ask them about the idea, and what you need to change."
+    - title: "Your business:"
+      text: "pricing, sales, operations, finances, and risks. StartStak’s experts work on this part with you."
+
+leaveWith:
+  - lead: "After the workshop:"
+    text: "a clear problem statement, a first customer to focus on, and a direction for your idea."
+  - lead: "After The Lighthouse cohort:"
+    items:
+      - "A finished business plan, with your market research and financial model"
+      - "A list of the risks to watch and the resources you’ll need"
+      - "A plan you understand well enough to explain to advisors, partners, and investors"
+
+faq:
+  - question: "Can I take only the workshop?"
+    answer: "Yes. You can take the workshop on its own. It’s also a good way to prepare for the cohort, but it doesn’t guarantee you a spot."
+  - question: "Do I need business experience?"
+    answer: "No. The planning tool walks you through each step, and there are short lessons and people to help when you get stuck."
+  - question: "Why not write my plan with ChatGPT or another AI tool?"
+    answer: "You could, but you’d have to know what to ask and which answers to trust. The Lighthouse takes you through the questions in order, has you check the work, and gives you people to talk to."
+  - question: "Should I choose The Lighthouse or Customer Discovery Labs?"
+    answer: "Choose The Lighthouse if you want to write a business plan. Choose Customer Discovery Labs if you want to interview customers and learn what they need. Some founders may want both, and you can start with either one."
+
+partner: "StartStak"

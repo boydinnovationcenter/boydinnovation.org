@@ -289,6 +289,25 @@ Each of these pages has one content file in `src/content/`:
 
 The Apply buttons on Deep Dive and Carolina Ventures open HubSpot pop-up forms. `hubspotCta` names which one (`programInterest`, `eventSpaceInquiry` or `carolinaVenturesApplication`). The pop-ups themselves are edited in HubSpot.
 
+## Program landing pages (Customer Discovery Labs, Founder Jams, The Lighthouse)
+
+Every program landing page uses the same template, so you only write the words. Each page is one file in **`src/content/program-pages/`**, and the file name is the address:
+
+| Page | File |
+|---|---|
+| /customer-discovery-labs | `customer-discovery-labs.yaml` |
+| /founder-jams | `founder-jams.yaml` |
+| /startstak-lighthouse | `startstak-lighthouse.yaml` |
+
+Each file has the sections in page order: `seo` (search title and snippet, not shown on the page), `hero` (eyebrow, name, tagline, intro paragraphs, photo), `details` (the facts list and the Apply button), `who`, `steps`, `leaveWith`, `faq` and `partner`. In any text you can use `**bold**`, `*italic*` and `[link text](/page)`.
+
+- **Who should apply** can be one list (`intro` and `items`, shown beside a photo) or two side-by-side cards (`options`, as on The Lighthouse).
+- **Apply buttons** open the HubSpot Program Interest pop-up (`hubspotCta: programInterest`). To link to a form instead, replace that with `href: "https://…"`.
+- **Draft pages:** `draft: true` keeps a page out of Google and the sitemap. Change it to `draft: false` once the page is approved.
+- **"Find the right program"** at the bottom is shared by every program page. Edit it once in **`src/content/program-finder.yaml`**; the page you're on is marked "You're here" automatically.
+
+**To add a new program page:** copy one of the files in `src/content/program-pages/` and rename it to the new address (e.g. `new-program.yaml`), then copy `src/pages/founder-jams.astro` to `src/pages/new-program.astro` and change `founder-jams` inside it to `new-program`. Add a row for it in `program-finder.yaml` if it should appear there.
+
 ## Policy pages (Terms, Rules, Data and Communications, Privacy)
 
 Each policy page is one file in **`src/content/legal/`**, and the file name is the address:

@@ -3,8 +3,14 @@ import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import { readdirSync, readFileSync } from 'node:fs';
 import plusSignRewrites from './src/lib/plus-sign-rewrites.mjs';
 import rehypeBlog from './src/lib/rehype-blog.mjs';
+
+// Program landing pages marked `draft: true` stay out of the sitemap (they're also noindex).
+const draftProgramPages = readdirSync('./src/content/program-pages')
+	.filter((f) => f.endsWith('.yaml') && /^draft:\s*true\b/m.test(readFileSync(`./src/content/program-pages/${f}`, 'utf8')))
+	.map((f) => `/${f.replace(/\.yaml$/, '')}`);
 
 // https://astro.build/config
 export default defineConfig({
@@ -14,7 +20,11 @@ export default defineConfig({
 	build: {
 		format: 'file',
 	},
-	integrations: [mdx(), sitemap(), plusSignRewrites()],
+	integrations: [
+		mdx(),
+		sitemap({ filter: (page) => !draftProgramPages.some((p) => new URL(page).pathname === p) }),
+		plusSignRewrites(),
+	],
 	markdown: {
 		// Blog posts (MDX). The plugin fixes heading levels and external links (see the file).
 		// gfm off: plain email addresses and URLs in post text stay plain text, as on live.

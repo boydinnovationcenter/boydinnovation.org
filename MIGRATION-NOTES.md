@@ -770,6 +770,16 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 - **Formatting:** the lines under "We collect the following…", "We collect information through:", "We use your information to:" and "You may contact us at any time to:" are bullet lists, and the two community@ addresses link to email. The wording is unchanged, including the unmatched opening quote before "we may contact you" in SMS Communications.
 - **Open:** the tab title "Privacy Policy | Boyd Innovation" and the meta description (the "Who we are" opening) are new, because the live versions couldn't be recovered.
 
+## Program landing pages (draft branch `landing-pages`, started 2026-12-30)
+
+- Kennedy asked for one template for every program landing page, styled after "I · Program page" on the template canvas, with copy from "Program landing page copy" (Dec 30, 2026). Three pages: /customer-discovery-labs, /founder-jams, /startstak-lighthouse. Copy is the doc's, word for word. Added only: the "Spring 2027" eyebrow, the hero "Apply" and "Find the right program" buttons, and a link on "Customer Discovery Labs" in a Founder Jams answer.
+- Per Kennedy: cost Free on all three; Where is Boyd Innovation Center (Customer Discovery Labs, Founder Jams) and Virtual (The Lighthouse). Kennedy said "free, I think": confirm.
+- Template: `src/components/program-page/ProgramPage.astro`; content in `src/content/program-pages/`; shared finder in `src/content/program-finder.yaml`. Structured data: BreadcrumbList and FAQPage (from the visible questions). No client JavaScript.
+- Draft pages (`draft: true`) are noindex and left out of the sitemap (filter in astro.config.mjs).
+- Photos are existing site photos (Startup Sprint strip 2 and 4, About community, Space main space) standing in until program photos exist. New asset: `src/assets/images/program-pages/glow.jpg` (background from the template canvas).
+- Checked at 1440, 1024, 768, 375 and 320: one h1, no skipped heading levels, no sideways scrolling.
+- Before publishing: everything in the copy doc's "Confirm before publishing" table, and point the Programs page "Learn more" buttons at these pages (they go to partner sites today).
+
 ## Virtual tour updated (2026-12-02, post-launch)
 
 - **Space page:** the tour iframe now loads `https://emryn3d.com/boyd-innovation-center` (was `3d.emrynvs.com/tour/…`), with the new embed's `allow="fullscreen; xr-spatial-tracking"`. The existing 4:3 rounded frame, lazy loading and iframe title are kept.
