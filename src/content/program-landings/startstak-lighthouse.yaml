@@ -26,12 +26,11 @@ hero:
 
 statement: "**Turn your idea** into a business plan."
 
-# The program details, as short labels.
+# Short green labels under the statement (Kennedy, 2026-12-30).
 highlights:
-  - "Four-day workshop"
-  - "10-week cohort, up to 10 founders"
-  - "Virtual"
-  - "Free"
+  - "Clarify your problem"
+  - "Refine your idea"
+  - "Establish initial customer"
 
 # The workshop option, then "What you'll do".
 about:
