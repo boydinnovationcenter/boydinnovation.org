@@ -797,7 +797,7 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
   - Who should apply: Founder Jams' four points are four boxes under "A Founder Jam is a good fit if:"; The Lighthouse's two choices are two boxes.
   - What you'll leave with, Common questions and the partner line: as in the doc.
   - Hero buttons: the existing "Apply for a Founder Jam" / "Apply Now", plus the glass "Who it’s for" as on CDL.
-  - Photos: Founder Jams' hero is Kennedy's (mentor table); the rest are site stand-ins.
+  - Photos: all three Founder Jams photos are Kennedy's, chosen to show small groups and one-on-one work rather than crowds (it's a small-group event). The Lighthouse still uses site stand-ins.
   - New optional template parts (not used on CDL): an intro line under "Who should apply", a list after the about paragraphs, outcome sub-lists, and Common questions (FAQPage structured data) with the partner line. Two or four "Who" boxes go two across on tablets; four sit in one row on wide screens.
   - Checked both pages: 300–1920px in 20px steps, landscape phones and iPad, 200% zoom, text spacing. One h1, no skipped headings, no sideways scrolling. The only flag is the inline "Customer Discovery Labs" link in a Founder Jams answer (21px tall), which WCAG 2.5.8 exempts as a link within a sentence.
 - **Responsive pass (CDL, 2026-12-30):** swept every width from 300 to 1920px in 20px steps, plus landscape phones (667×375, 844×390), iPad landscape (1180×820), 200% zoom and WCAG 1.4.12 text spacing. No sideways scrolling, clipped text, tiny text or tap targets under 24px. Photo `sizes` hints now match the real displayed widths so retina screens get sharp images and phones don't download desktop sizes.

@@ -3,7 +3,7 @@
 # template's sections. See CONTENT.md ("Program landing pages").
 # DRAFT: still to confirm (from the doc): stage requirement, AI tool requirements
 # (Innovate Charlotte's version requires Claude Pro), cost and location, partner credit wording.
-# Photos: the hero is Kennedy's; the other two are site stand-ins.
+# Photos: Kennedy's, chosen to show small groups and one-on-one work.
 
 draft: true
 
@@ -36,9 +36,9 @@ about:
     - "Founder Jam brings founders together with experienced guides for a focused day of practical work. Participants arrive with a venture challenge and use modern AI tools, structured exercises and hands-on support to develop something they can test or put to use immediately."
     - "Jam topics and expected outputs should be tailored to the cohort. A product-oriented Jam may emphasize prototypes and testable demonstrations; a growth-oriented Jam may focus on customer acquisition experiments, messaging, landing pages or campaigns."
     - "The format can serve founders at different stages, provided the challenge and expected deliverable fit the workshop. A Q2 BIC Founder Jam is proposed; topic and dates are not yet confirmed."
-  image: ../../assets/images/about/community.jpg
-  alt: "A crowd talking under the curved wood trusses and string lights at the Boyd Innovation Center"
-  position: "62% 50%"
+  image: ../../assets/images/program-pages/fj-laptops.jpg
+  alt: "Two founders smile from behind their laptops at a table against an old brick wall"
+  position: "50% 50%"
 
 audience:
   heading: "Who should apply"
@@ -55,9 +55,9 @@ outcomes:
     - "Something you made that day and can test or use"
     - "A clearer idea of what’s working and what you still need to find out"
     - "A short plan for the next two months"
-  image: ../../assets/images/startup-sprint/strip-2.jpg
-  alt: "A founder smiling during a team session by a whiteboard at the Boyd Innovation Center"
-  position: "45% 40%"
+  image: ../../assets/images/program-pages/fj-whiteboard.jpg
+  alt: "A guide talks through notes on a whiteboard with a founder seated at a table"
+  position: "45% 58%"
 
 faq:
   - question: "What kind of problem can I bring?"
