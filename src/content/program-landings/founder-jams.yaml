@@ -31,13 +31,12 @@ highlights:
   - "Boyd Innovation Center"
   - "Free"
 
-# "What you'll do", one paragraph per step.
+# The paragraphs beside the second photo (Kennedy, 2026-12-30).
 about:
   paragraphs:
-    - "**Pick your focus.** You’ll start with your problem, what you know about it, and what you’re only guessing."
-    - "**Build something.** You’ll use AI tools to make something you can try, such as a prototype, a landing page, or a marketing campaign. Your coach will ask hard questions along the way."
-    - "**Share it.** You’ll show the group what you made and what you learned."
-    - "**Plan what’s next.** You’ll set goals for the next two days, two weeks, and two months."
+    - "Founder Jam brings founders together with experienced guides for a focused day of practical work. Participants arrive with a venture challenge and use modern AI tools, structured exercises and hands-on support to develop something they can test or put to use immediately."
+    - "Jam topics and expected outputs should be tailored to the cohort. A product-oriented Jam may emphasize prototypes and testable demonstrations; a growth-oriented Jam may focus on customer acquisition experiments, messaging, landing pages or campaigns."
+    - "The format can serve founders at different stages, provided the challenge and expected deliverable fit the workshop. A Q2 BIC Founder Jam is proposed; topic and dates are not yet confirmed."
   image: ../../assets/images/about/community.jpg
   alt: "A crowd talking under the curved wood trusses and string lights at the Boyd Innovation Center"
   position: "62% 50%"
