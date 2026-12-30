@@ -8,7 +8,6 @@
  */
 import { getImage, Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
-import flywheel from '../../assets/images/brand/flywheel.png';
 import glowBg from '../../assets/images/program-pages/glow-bg.jpg';
 import { site } from '../../config/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -53,6 +52,7 @@ const structuredData = {
 				<div class="pl-hero__card pl-glass">
 					<p class="pl-eyebrow">{hero.eyebrow}</p>
 					<h1 class="pl-hero__name">{hero.name}</h1>
+					{hero.intro && <p class="pl-hero__intro" set:html={md(hero.intro)} />}
 					<div class="pl-actions">
 						<CtaButton
 							label={hero.apply.label}
@@ -76,13 +76,12 @@ const structuredData = {
 						style={`object-position: ${hero.position}`}
 					/>
 				</div>
-				<Image src={flywheel} alt="" width={640} class="pl-burst pl-burst--hero-left" aria-hidden="true" loading="eager" />
 			</div>
 
 			<div class="pl-wrap pl-statement">
 				<h2 class="pl-statement__text" set:html={md(statement)} />
 				<ul class="pl-highlights" role="list">
-					{highlights.map((h) => <li class="pl-glass">{h}</li>)}
+					{highlights.map((h) => <li>{h}</li>)}
 				</ul>
 			</div>
 		</header>
@@ -127,7 +126,7 @@ const structuredData = {
 			<h2 id="outcomes-heading" class="pl-h2">{outcomes.heading}</h2>
 			<div class="pl-outcomes__grid">
 				<ul class="pl-outcomes__list" role="list">
-					{outcomes.items.map((t) => <li class="pl-glass" set:html={md(t)} />)}
+					{outcomes.items.map((t) => <li set:html={md(t)} />)}
 				</ul>
 				<div class="pl-outcomes__media">
 					<Image
@@ -138,7 +137,6 @@ const structuredData = {
 						class="pl-photo pl-outcomes__photo"
 						style={`object-position: ${outcomes.position}`}
 					/>
-					<Image src={flywheel} alt="" width={220} class="pl-burst pl-burst--outcomes" aria-hidden="true" />
 				</div>
 			</div>
 		</section>
@@ -148,9 +146,6 @@ const structuredData = {
 <style>
 	.pl {
 		--pl-radius: clamp(1.75rem, 3.5vw, 3rem);
-		/* Distance from the content column to the edge of the window, so the
-		   flywheels can hang off the page. */
-		--pl-edge: max(var(--gutter), (100vw - var(--content-max)) / 2);
 		overflow-x: clip;
 		padding-bottom: clamp(4rem, 8vw, 7rem);
 		color: var(--color-paper);
@@ -196,11 +191,6 @@ const structuredData = {
 		border-radius: var(--pl-radius);
 	}
 
-	.pl-burst {
-		position: absolute;
-		height: auto;
-		pointer-events: none;
-	}
 
 	.pl :global(.pl-btn) {
 		min-height: 2.5rem;
@@ -248,6 +238,13 @@ const structuredData = {
 		color: #fff;
 	}
 
+	.pl-hero__intro {
+		max-width: 34rem;
+		margin: 1.25rem 0 0;
+		font-size: var(--text-base);
+		line-height: var(--leading-body);
+	}
+
 	.pl-actions {
 		display: flex;
 		flex-wrap: wrap;
@@ -266,16 +263,6 @@ const structuredData = {
 		min-height: clamp(16rem, 27vw, 23rem);
 	}
 
-	/* Flywheels: always upright (the green arrow points right), hanging off the page edge. */
-	.pl-burst--hero-left {
-		--size: clamp(22rem, 36vw, 32rem);
-		z-index: 0;
-		/* Mostly off the left edge: only the right third shows. */
-		left: calc(-1 * var(--pl-edge) - var(--size) * 0.68);
-		bottom: calc(var(--size) * -0.55);
-		width: var(--size);
-		opacity: 0.6;
-	}
 
 	/* Statement and highlights */
 	.pl-statement {
@@ -298,25 +285,32 @@ const structuredData = {
 	}
 
 	.pl-highlights {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
-		gap: 1.5rem;
-		margin: clamp(3rem, 5vw, 4rem) 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1rem clamp(1.5rem, 4vw, 3rem);
+		margin: clamp(2rem, 4vw, 2.75rem) 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.pl-highlights li {
-		display: grid;
-		place-items: center;
-		min-height: 4.5rem;
-		padding: 1rem;
-		border-radius: 1.25rem;
+		display: flex;
+		gap: 0.6rem;
 		font-size: var(--text-sm);
 		font-weight: 700;
-		line-height: 1.4;
-		letter-spacing: 0.02em;
+		letter-spacing: 0.04em;
 		text-transform: uppercase;
+		color: var(--color-green);
+	}
+
+	/* The ">" marker used for lists across the site. */
+	.pl-highlights li::before,
+	.pl-outcomes__list li::before,
+	.pl-audience__cols li::before {
+		content: '>';
+		flex: none;
+		font-family: var(--font-display);
 		color: var(--color-green);
 	}
 
@@ -386,8 +380,14 @@ const structuredData = {
 
 	.pl-audience__cols ul {
 		margin: 0.25rem 0 0;
-		padding-left: 1.25rem;
+		padding: 0;
 		max-width: 20rem;
+		list-style: none;
+	}
+
+	.pl-audience__cols li {
+		display: flex;
+		gap: 0.6rem;
 	}
 
 	/* What you leave with */
@@ -406,20 +406,19 @@ const structuredData = {
 	.pl-outcomes__list {
 		flex: 1 1 20rem;
 		min-width: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 1.25rem;
 		margin: 0;
-		padding: 0 0 0 clamp(0rem, 1.5vw, 1rem);
+		padding: 0;
 		list-style: none;
+		border-top: 1px solid rgb(236 246 242 / 0.2);
 	}
 
 	.pl-outcomes__list li {
-		max-width: 26rem;
-		padding: 0.875rem 1.375rem;
-		border-radius: 1.75rem;
+		display: flex;
+		gap: 0.75rem;
+		padding: 1rem 0;
+		border-bottom: 1px solid rgb(236 246 242 / 0.2);
 		font-size: var(--text-base);
-		line-height: 1.5;
+		line-height: 1.6;
 	}
 
 	.pl-outcomes__media {
@@ -435,14 +434,8 @@ const structuredData = {
 		corner-shape: bevel round round bevel;
 	}
 
-	.pl-burst--outcomes {
-		right: calc(-1 * var(--pl-edge) - clamp(1.5rem, 2.5vw, 2.5rem));
-		bottom: clamp(-4rem, -4vw, -2rem);
-		width: clamp(7rem, 13vw, 11rem);
-	}
 
-	/* Once the hero card and photo stack (below about 54rem), the photo gets a
-	   normal 3:2 crop and the left flywheel is dropped so it doesn't cover the text. */
+	/* Once the hero card and photo stack (below about 54rem), the photo gets a normal 3:2 crop. */
 	@media (max-width: 54rem) {
 		.pl-hero__photo {
 			height: auto;
@@ -450,8 +443,5 @@ const structuredData = {
 			aspect-ratio: 3 / 2;
 		}
 
-		.pl-burst--hero-left {
-			display: none;
-		}
 	}
 </style>

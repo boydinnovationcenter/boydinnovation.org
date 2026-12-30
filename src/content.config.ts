@@ -824,6 +824,8 @@ const programLandings = defineCollection({
 			hero: z.object({
 				eyebrow: z.string(),
 				name: z.string(),
+				/** Optional paragraph under the name, inside the glass card. */
+				intro: z.string().optional(),
 				image: image(),
 				alt: z.string(),
 				/** Which part of the photo stays in view when it's cropped, e.g. "50% 40%". */
