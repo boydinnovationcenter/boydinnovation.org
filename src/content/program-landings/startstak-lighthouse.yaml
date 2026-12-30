@@ -62,15 +62,3 @@ outcomes:
   image: ../../assets/images/deep-dive/strip-5-session.jpg
   alt: "Founders in a working session at the Boyd Innovation Center"
   position: "50% 50%"
-
-faq:
-  - question: "Can I take only the workshop?"
-    answer: "Yes. You can take the workshop on its own. It’s also a good way to prepare for the cohort, but it doesn’t guarantee you a spot."
-  - question: "Do I need business experience?"
-    answer: "No. The planning tool walks you through each step, and there are short lessons and people to help when you get stuck."
-  - question: "Why not write my plan with ChatGPT or another AI tool?"
-    answer: "You could, but you’d have to know what to ask and which answers to trust. The Lighthouse takes you through the questions in order, has you check the work, and gives you people to talk to."
-  - question: "Should I choose The Lighthouse or Customer Discovery Labs?"
-    answer: "Choose The Lighthouse if you want to write a business plan. Choose Customer Discovery Labs if you want to interview customers and learn what they need. Some founders may want both, and you can start with either one."
-
-partner: "StartStak"
