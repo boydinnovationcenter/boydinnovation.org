@@ -24,12 +24,11 @@ hero:
 
 statement: "**Bring one problem.** Spend the day working on it."
 
-# The program details, as short labels.
+# The format, as short green labels under the statement (Kennedy, 2026-12-30).
 highlights:
-  - "One day"
-  - "In person, with a coach"
-  - "Boyd Innovation Center"
-  - "Free"
+  - "Modern AI tools"
+  - "Structured exercises"
+  - "Hands-on individual support"
 
 # The paragraphs beside the second photo (Kennedy, 2026-12-30).
 about:
