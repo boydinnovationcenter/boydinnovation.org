@@ -46,15 +46,9 @@ about:
 audience:
   heading: "Who should apply"
   columns:
-    - text: "**Choose the workshop if:**"
-      items:
-        - "You have an idea and need help explaining the problem it solves."
-        - "You aren’t sure who your first customer should be."
-    - text: "**Choose The Lighthouse cohort if:**"
-      items:
-        - "You’ve found a real problem and you plan to build a company around it."
-        - "You have open questions about your market, pricing, or how you’ll make money."
-        - "You can work on your plan between weekly sessions for 10 weeks."
+    - text: "You’ve found a real problem and you plan to build a company around it."
+    - text: "You have open questions about your market, pricing, or how you’ll make money."
+    - text: "You can work on your plan between weekly sessions for 10 weeks."
 
 outcomes:
   heading: "What you’ll leave with"
