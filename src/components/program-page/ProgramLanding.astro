@@ -354,23 +354,50 @@ const structuredData = {
 		color: #fff;
 	}
 
-	/* Who it's for */
+	/* Who it's for: heading on the left, numbered rows on the right. */
 	.pl-audience {
-		padding-top: clamp(4rem, 8vw, 6.5rem);
+		padding-block: clamp(4rem, 8vw, 6.5rem) clamp(1rem, 3vw, 2rem);
+	}
+
+	.pl-audience .pl-wrap {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem clamp(2rem, 6vw, 5rem);
+	}
+
+	.pl-audience .pl-h2 {
+		flex: 1 1 14rem;
 	}
 
 	.pl-audience__cols {
+		flex: 2.4 1 30rem;
+		min-width: 0;
+		counter-reset: who;
+		border-bottom: 1px solid rgb(236 246 242 / 0.2);
+		font-size: 1.125rem;
+		line-height: 1.6;
+		color: rgb(236 246 242 / 0.85);
+	}
+
+	.pl-audience__cols > div {
+		counter-increment: who;
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
-		gap: 2rem clamp(2rem, 6vw, 5rem);
-		margin-top: clamp(1.5rem, 3vw, 2.25rem);
-		font-size: var(--text-base);
-		line-height: var(--leading-body);
+		grid-template-columns: 3.25rem minmax(0, 1fr);
+		padding: 1.5rem 0;
+		border-top: 1px solid rgb(236 246 242 / 0.2);
+	}
+
+	.pl-audience__cols > div::before {
+		content: counter(who, decimal-leading-zero);
+		grid-row: span 2;
+		font-family: var(--font-display);
+		font-size: 1rem;
+		line-height: 1.8;
+		color: var(--color-green);
 	}
 
 	.pl-audience__cols p {
 		margin: 0;
-		max-width: 20rem;
 	}
 
 	.pl-audience__cols :global(strong) {
@@ -379,10 +406,13 @@ const structuredData = {
 	}
 
 	.pl-audience__cols ul {
-		margin: 0.25rem 0 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+		gap: 0.5rem 2rem;
+		margin: 0.875rem 0 0;
 		padding: 0;
-		max-width: 20rem;
 		list-style: none;
+		font-size: var(--text-base);
 	}
 
 	.pl-audience__cols li {
