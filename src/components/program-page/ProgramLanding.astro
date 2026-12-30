@@ -1,0 +1,434 @@
+---
+/**
+ * Program landing page, dark "glass" template (trial, built from Kennedy's
+ * Customer Discovery Labs mockup, 2026-12-30). All copy comes from
+ * src/content/program-landings/<id>.yaml; the file name is the URL.
+ * Sections: hero (glass card + photo), statement, highlights, about,
+ * who it's for, what you leave with. No client-side JavaScript.
+ */
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import flywheel from '../../assets/images/brand/flywheel.png';
+import { site } from '../../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { inlineMarkdown as md } from '../../lib/inline-markdown';
+import CtaButton from '../CtaButton.astro';
+
+interface Props {
+	/** File name in src/content/program-landings/, without .yaml. Also the URL. */
+	id: string;
+}
+
+const { id } = Astro.props;
+const entry = await getEntry('programLandings', id);
+if (!entry) throw new Error(`Missing program page: src/content/program-landings/${id}.yaml`);
+const { draft, seo, hero, statement, highlights, about, audience, outcomes } = entry.data;
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+		{ '@type': 'ListItem', position: 2, name: 'Programs', item: `${site.url}/programs` },
+		{ '@type': 'ListItem', position: 3, name: hero.name, item: `${site.url}/${id}` },
+	],
+};
+---
+
+<BaseLayout
+	title={seo.title}
+	description={seo.description}
+	ogImage="https://boydinnovation.org/og/boyd-innovation-logo.png"
+	noindex={draft}
+>
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+	<div class="pl">
+		<header class="pl-hero">
+			<div class="pl-wrap pl-hero__inner">
+				<div class="pl-hero__card pl-glass">
+					<p class="pl-eyebrow">{hero.eyebrow}</p>
+					<h1 class="pl-hero__name">{hero.name}</h1>
+					<div class="pl-actions">
+						<CtaButton
+							label={hero.apply.label}
+							hubspotCta={hero.apply.hubspotCta}
+							href={hero.apply.href}
+							srContext={`for ${hero.name}`}
+							class="pl-btn"
+						/>
+						<CtaButton label={hero.secondary.label} href={hero.secondary.href} class="pl-btn" />
+					</div>
+				</div>
+				<div class="pl-hero__media">
+					<Image
+						src={hero.image}
+						alt={hero.alt}
+						widths={[480, 720, 960, 1200]}
+						sizes="(min-width: 64rem) 36rem, 100vw"
+						loading="eager"
+						fetchpriority="high"
+						class="pl-photo pl-hero__photo"
+						style={`object-position: ${hero.position}`}
+					/>
+					<Image src={flywheel} alt="" width={220} class="pl-burst pl-burst--hero-right" aria-hidden="true" loading="eager" />
+				</div>
+				<Image src={flywheel} alt="" width={220} class="pl-burst pl-burst--hero-left" aria-hidden="true" loading="eager" />
+			</div>
+
+			<div class="pl-wrap pl-statement">
+				<h2 class="pl-statement__text" set:html={md(statement)} />
+				<ul class="pl-highlights" role="list">
+					{highlights.map((h) => <li class="pl-glass">{h}</li>)}
+				</ul>
+			</div>
+		</header>
+
+		<section class="pl-wrap pl-about" aria-label="About the program">
+			<Image
+				src={about.image}
+				alt={about.alt}
+				widths={[480, 720, 960]}
+				sizes="(min-width: 64rem) 30rem, 100vw"
+				class="pl-photo pl-about__photo"
+				style={`object-position: ${about.position}`}
+			/>
+			<div class="pl-about__text">
+				{about.paragraphs.map((p) => <p set:html={md(p)} />)}
+			</div>
+		</section>
+
+		<section class="pl-audience" aria-labelledby="audience-heading">
+			<div class="pl-wrap">
+				<h2 id="audience-heading" class="pl-h2">{audience.heading}</h2>
+				<div class="pl-audience__cols">
+					{
+						audience.columns.map((c) => (
+							<div>
+								<p set:html={md(c.text)} />
+								{c.items && (
+									<ul>
+										{c.items.map((t) => (
+											<li set:html={md(t)} />
+										))}
+									</ul>
+								)}
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="pl-wrap pl-outcomes" aria-labelledby="outcomes-heading">
+			<h2 id="outcomes-heading" class="pl-h2">{outcomes.heading}</h2>
+			<div class="pl-outcomes__grid">
+				<ul class="pl-outcomes__list" role="list">
+					{outcomes.items.map((t) => <li class="pl-glass" set:html={md(t)} />)}
+				</ul>
+				<div class="pl-outcomes__media">
+					<Image
+						src={outcomes.image}
+						alt={outcomes.alt}
+						widths={[480, 720, 960]}
+						sizes="(min-width: 64rem) 30rem, 100vw"
+						class="pl-photo pl-outcomes__photo"
+						style={`object-position: ${outcomes.position}`}
+					/>
+					<Image src={flywheel} alt="" width={220} class="pl-burst pl-burst--outcomes" aria-hidden="true" />
+				</div>
+			</div>
+		</section>
+	</div>
+</BaseLayout>
+
+<style>
+	.pl {
+		--pl-radius: clamp(1.75rem, 3.5vw, 3rem);
+		overflow-x: clip;
+		padding-bottom: clamp(4rem, 8vw, 7rem);
+		color: var(--color-paper);
+		background:
+			radial-gradient(60rem 40rem at -10% 28%, rgb(89 255 102 / 0.28), transparent 60%),
+			radial-gradient(60rem 36rem at 80% 0%, rgb(0 153 255 / 0.3), transparent 60%),
+			radial-gradient(50rem 30rem at 100% 55%, rgb(0 153 255 / 0.22), transparent 60%),
+			radial-gradient(50rem 30rem at 0% 70%, rgb(89 255 102 / 0.14), transparent 60%),
+			linear-gradient(180deg, var(--color-navy-deep), var(--color-black) 45%, var(--color-black));
+	}
+
+	.pl-wrap {
+		width: min(100% - 2 * var(--gutter), var(--content-max));
+		margin-inline: auto;
+	}
+
+	.pl-glass {
+		background: linear-gradient(160deg, rgb(236 246 242 / 0.24), rgb(236 246 242 / 0.05));
+		border: 1px solid rgb(236 246 242 / 0.28);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+		backdrop-filter: blur(14px);
+		-webkit-backdrop-filter: blur(14px);
+	}
+
+	.pl-photo {
+		display: block;
+		width: 100%;
+		object-fit: cover;
+		border-radius: var(--pl-radius);
+	}
+
+	.pl-burst {
+		position: absolute;
+		height: auto;
+		pointer-events: none;
+	}
+
+	.pl :global(.pl-btn) {
+		min-height: 2.75rem;
+		padding-inline: 1rem;
+		font-size: 1.125rem;
+		font-weight: 700;
+		border-color: var(--color-green);
+	}
+
+	/* Hero */
+	.pl-hero__inner {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 2.5rem clamp(2rem, 3vw, 2.5rem);
+		padding-top: calc(var(--header-height) + clamp(0.5rem, 2vw, 1.5rem));
+	}
+
+	.pl-hero__card {
+		position: relative;
+		z-index: 1;
+		flex: 1 1 24rem;
+		min-width: 0;
+		padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 3.2vw, 2.25rem) clamp(2rem, 4vw, 3.25rem);
+		border-radius: var(--pl-radius) 7rem var(--pl-radius) var(--pl-radius);
+		corner-shape: round bevel round round;
+	}
+
+	.pl-eyebrow {
+		margin: 0 0 0.75rem;
+		font-size: 0.9rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-green);
+	}
+
+	.pl-hero__name {
+		margin: 0;
+		font-family: var(--font-body);
+		font-size: clamp(2.75rem, 5.6vw, 4.5rem);
+		font-weight: 400;
+		line-height: 1.05;
+		letter-spacing: -0.01em;
+		color: #fff;
+	}
+
+	.pl-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		margin-top: 1.75rem;
+	}
+
+	.pl-hero__media {
+		position: relative;
+		flex: 1.1 1 24rem;
+		min-width: 0;
+	}
+
+	.pl-hero__photo {
+		height: clamp(18rem, 36vw, 30rem);
+	}
+
+	.pl-burst--hero-right {
+		top: clamp(-3rem, -3vw, -1.5rem);
+		right: clamp(-3rem, -3vw, -1rem);
+		width: clamp(6rem, 12vw, 10.5rem);
+	}
+
+	.pl-burst--hero-left {
+		left: calc(-1 * var(--gutter) - 2.5rem);
+		bottom: -9rem;
+		width: clamp(7rem, 13vw, 11.5rem);
+		opacity: 0.55;
+		rotate: 180deg;
+	}
+
+	/* Statement and highlights */
+	.pl-statement {
+		padding-block: clamp(5rem, 10vw, 9rem) clamp(4rem, 7vw, 6rem);
+		text-align: center;
+	}
+
+	.pl-statement__text {
+		max-width: 62rem;
+		margin: 0 auto;
+		font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.45rem);
+		font-weight: 400;
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+		color: #fff;
+		text-wrap: balance;
+	}
+
+	.pl-statement__text :global(strong) {
+		font-weight: 700;
+	}
+
+	.pl-highlights {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+		gap: 1.5rem;
+		margin: clamp(3rem, 5vw, 4rem) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.pl-highlights li {
+		display: grid;
+		place-items: center;
+		min-height: 5.75rem;
+		padding: 1rem;
+		border-radius: 1.5rem;
+		font-weight: 700;
+		line-height: 1.3;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+		color: var(--color-green);
+	}
+
+	/* About */
+	.pl-about {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 2.5rem clamp(2.5rem, 5vw, 4rem);
+		padding-top: clamp(1.5rem, 3vw, 2.5rem);
+		border-top: 1px solid rgb(236 246 242 / 0.06);
+	}
+
+	.pl-about__photo {
+		flex: 1 1 22rem;
+		min-width: 0;
+		aspect-ratio: 3 / 2;
+		height: auto;
+	}
+
+	.pl-about__text {
+		flex: 1.2 1 24rem;
+		min-width: 0;
+		font-size: 1.0625rem;
+		line-height: 1.45;
+	}
+
+	.pl-about__text p {
+		margin: 0;
+	}
+
+	.pl-about__text p + p {
+		margin-top: 1.4em;
+	}
+
+	/* Shared big headings */
+	.pl-h2 {
+		margin: 0;
+		font-size: clamp(2.6rem, 6vw, 4.5rem);
+		font-weight: 400;
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+		color: #fff;
+	}
+
+	/* Who it's for */
+	.pl-audience {
+		padding-top: clamp(5rem, 10vw, 8.5rem);
+	}
+
+	.pl-audience__cols {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+		gap: 2rem clamp(2rem, 6vw, 5rem);
+		margin-top: clamp(3rem, 6vw, 5rem);
+		font-size: 1.1875rem;
+		line-height: 1.45;
+	}
+
+	.pl-audience__cols p {
+		margin: 0;
+		max-width: 16rem;
+	}
+
+	.pl-audience__cols :global(strong) {
+		font-weight: 700;
+		color: #fff;
+	}
+
+	.pl-audience__cols ul {
+		margin: 0.25rem 0 0;
+		padding-left: 2rem;
+		max-width: 16rem;
+	}
+
+	/* What you leave with */
+	.pl-outcomes {
+		padding-top: clamp(5rem, 10vw, 9rem);
+	}
+
+	.pl-outcomes__grid {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 3rem clamp(3rem, 8vw, 8rem);
+		margin-top: clamp(2.5rem, 5vw, 3.5rem);
+	}
+
+	.pl-outcomes__list {
+		flex: 1 1 20rem;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0 0 0 clamp(0rem, 1.5vw, 1rem);
+		list-style: none;
+	}
+
+	.pl-outcomes__list li {
+		max-width: 26rem;
+		padding: 0.75rem 1.25rem;
+		border-radius: 1.75rem;
+		font-size: 0.95rem;
+		line-height: 1.3;
+	}
+
+	.pl-outcomes__media {
+		position: relative;
+		flex: 1 1 22rem;
+		min-width: 0;
+	}
+
+	.pl-outcomes__photo {
+		aspect-ratio: 6 / 5;
+		height: auto;
+		border-radius: 7rem var(--pl-radius) 7rem var(--pl-radius);
+		corner-shape: bevel round bevel round;
+	}
+
+	.pl-burst--outcomes {
+		right: clamp(-3rem, -3vw, -1rem);
+		bottom: clamp(-3rem, -4vw, -1.5rem);
+		width: clamp(7rem, 13vw, 11.5rem);
+	}
+
+	@media (max-width: 47.99rem) {
+		.pl-burst--hero-left {
+			display: none;
+		}
+	}
+</style>

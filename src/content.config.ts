@@ -808,7 +808,58 @@ const programFinder = defineCollection({
 	}),
 });
 
+/**
+ * Program landing pages, dark "glass" template (trial, from Kennedy's Customer
+ * Discovery Labs mockup, 2026-12-30). One file per program in
+ * src/content/program-landings/; template: src/components/program-page/ProgramLanding.astro.
+ * Text fields accept **bold**, *italic* and [links](/path).
+ */
+const programLandings = defineCollection({
+	loader: glob({ pattern: '*.yaml', base: './src/content/program-landings' }),
+	schema: ({ image }) =>
+		z.object({
+			/** true: hidden from search engines and the sitemap. Change to false when the page is approved. */
+			draft: z.boolean().default(true),
+			seo: z.object({ title: z.string(), description: z.string() }),
+			hero: z.object({
+				eyebrow: z.string(),
+				name: z.string(),
+				image: image(),
+				alt: z.string(),
+				/** Which part of the photo stays in view when it's cropped, e.g. "50% 40%". */
+				position: z.string().default('50% 50%'),
+				/** Green button. `hubspotCta` opens a HubSpot pop-up; otherwise `href` is a link. */
+				apply: z.object({ label: z.string(), hubspotCta: z.string().optional(), href: z.string().optional() }),
+				/** Second button, a link. */
+				secondary: link,
+			}),
+			/** The large centered sentence under the hero. Use **bold** for the highlighted words. */
+			statement: z.string(),
+			/** The short labels in the row of glass boxes under the statement. */
+			highlights: z.array(z.string()),
+			about: z.object({
+				paragraphs: z.array(z.string()),
+				image: image(),
+				alt: z.string(),
+				position: z.string().default('50% 50%'),
+			}),
+			audience: z.object({
+				heading: z.string(),
+				/** One column each; a column can end with a bulleted list. */
+				columns: z.array(z.object({ text: z.string(), items: z.array(z.string()).optional() })),
+			}),
+			outcomes: z.object({
+				heading: z.string(),
+				items: z.array(z.string()),
+				image: image(),
+				alt: z.string(),
+				position: z.string().default('50% 50%'),
+			}),
+		}),
+});
+
 export const collections = {
+	programLandings,
 	programPages,
 	programFinder,
 	home,

@@ -1,0 +1,58 @@
+# Customer Discovery Labs landing page (/customer-discovery-labs), dark "glass"
+# template. Copy from Kennedy's mockup (2026-12-30). See CONTENT.md ("Program landing pages").
+# DRAFT. Photos are stand-ins from the site until the mockup's photos are added.
+
+draft: true
+
+seo:
+  title: "Customer Discovery Labs | Boyd Innovation Center, Columbia SC"
+  description: "Learn how to interview customers and find out who really needs what you’re building. A nine-week program for early-stage founders in Columbia, SC."
+
+hero:
+  eyebrow: "Test your assumptions"
+  name: "Customer Discovery Labs"
+  image: ../../assets/images/deep-dive/strip-5-session.jpg
+  alt: "Founders in a working session at the Boyd Innovation Center"
+  position: "50% 50%"
+  apply: { label: "Apply", hubspotCta: programInterest }
+  secondary: { label: "All Programs", href: /programs }
+
+statement: "**Understand your customers** before making bigger product, sales, or fundraising commitments"
+
+highlights:
+  - "Conduct unbiased customer interviews"
+  - "Test assumptions"
+  - "Compare opportunities"
+  - "Decide what to pursue next"
+
+about:
+  paragraphs:
+    - "Great startups are built on a clear understanding of real customer problems—not just enthusiasm for a solution. Customer Discovery Labs (CDL) helps founders replace guesses with firsthand evidence."
+    - "Over approximately nine weeks, founders participate in a virtual kickoff, five facilitated in-person sessions, coaching, and structured fieldwork. They learn to ask better questions, talk with prospective customers, organize what they hear, compare potential customer groups, understand how buyers make decisions, and choose a direction supported by evidence."
+    - "The goal is not to prove every idea right. A well-supported decision to refine, pivot or pause can be a successful outcome. Participants leave with discovery skills, an evidence-based understanding of their strongest customer opportunity, and a practical plan for what to test next."
+  image: ../../assets/images/deep-dive/strip-2-participants.jpg
+  alt: "Founders talking during a session at the Boyd Innovation Center"
+  position: "50% 50%"
+
+audience:
+  heading: "Who CDL Is For"
+  columns:
+    - text: "**Founders with an idea, prototype, MVP** or early traction who still face meaningful customer uncertainty."
+    - text: "**Early-stage founders** asking:"
+      items:
+        - "Who really has this problem?"
+        - "Who is the customer versus the buyer?"
+        - "Is this problem important enough to act on?"
+        - "Which segment should we serve first?"
+    - text: "**Founders ready to engage directly with customers** and reconsider assumptions."
+
+outcomes:
+  heading: "What you leave with"
+  items:
+    - "Conduct structured, unbiased interviews and other firsthand discovery activities."
+    - "Track evidence and assumptions, compare customer opportunities, and test alternative explanations."
+    - "Develop a customer opportunity map, evidence log and concise discovery readout."
+    - "Make a supported decision and identify their next experiments."
+  image: ../../assets/images/startup-sprint/strip-2.jpg
+  alt: "A founder smiling during a team session by a whiteboard at the Boyd Innovation Center"
+  position: "45% 40%"

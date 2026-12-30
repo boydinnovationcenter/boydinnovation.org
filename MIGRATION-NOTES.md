@@ -780,6 +780,8 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 - Checked at 1440, 1024, 768, 375 and 320: one h1, no skipped heading levels, no sideways scrolling.
 - Before publishing: everything in the copy doc's "Confirm before publishing" table, and point the Programs page "Learn more" buttons at these pages (they go to partner sites today).
 
+- **Dark "glass" template trial (2026-12-30):** Kennedy sent a dark mockup for Customer Discovery Labs with new copy; /customer-discovery-labs now uses it (`src/components/program-page/ProgramLanding.astro`, copy in `src/content/program-landings/customer-discovery-labs.yaml`, typed word for word from the mockup). If approved, Founder Jams and The Lighthouse move to it too. Changes from the mockup: the headline's "Customer Discover Labs" typo fixed to "Discovery"; the four green highlight boxes are plain labels, not buttons (they don't do anything); photos are site stand-ins (Deep Dive session and participants, Startup Sprint strip 2) until the mockup's photos are supplied. The burst graphic is the brand flywheel (`brand/flywheel.png`). Angled corners use CSS `corner-shape` (Chrome/Edge); other browsers show plain rounded corners. The mockup has no program details, questions or program finder, so this version has none.
+
 ## Virtual tour updated (2026-12-02, post-launch)
 
 - **Space page:** the tour iframe now loads `https://emryn3d.com/boyd-innovation-center` (was `3d.emrynvs.com/tour/…`), with the new embed's `allow="fullscreen; xr-spatial-tracking"`. The existing 4:3 rounded frame, lazy loading and iframe title are kept.
