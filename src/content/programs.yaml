@@ -60,7 +60,7 @@ programs:
           actions:
             - { label: "LEARN MORE", href: /startup-sprint }
         - title: "SPARK803 Cohort"
-          badge: "FEBRUARY 2027"
+          badge: "SPRING 2027"
           description:
             - "A 10-week, in-person cohort that takes your business idea to MVP."
             - "Have a brilliant new business idea? SPARK803’s inaugural cohort gives you exclusive access to specialized resources, expert guidance, and a community of innovators."
@@ -73,18 +73,10 @@ programs:
       tagline: "MVP · Beta"
       color: navy
       programs:
-        - title: "Idea to Direction Workshop"
-          badge: "JANUARY 2027"
-          description:
-            - "**Starts January 26. Four sessions, one hour a day. 25 founders, by application.**"
-            - "Work with experienced operators to pressure-test your idea, define the problem you want to solve, and identify the first customer to focus on. Bring your questions and work through them with guidance."
-          actions:
-            - { label: "APPLY", hubspotCta: programInterest }
-            - { label: "LEARN MORE", href: "https://startstak.ai/" }
         - title: "StartStak Lighthouse"
-          badge: "FEBRUARY 2027"
+          badge: "SPRING 2027"
           description:
-            - "**Kicks off February 8. A 10-week program for 10 founders selected from the workshop.**"
+            - "**A 10-week program for 10 founders.**"
             - "Build a full business plan using The Lighthouse, StartStak’s business-planning platform, with hands-on support from experienced operators. Work through the research, questions, and decisions that connect your idea to a real business you understand."
           actions:
             - { label: "LEARN MORE", href: /startstak-lighthouse }
