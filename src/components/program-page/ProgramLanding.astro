@@ -75,9 +75,8 @@ const structuredData = {
 						class="pl-photo pl-hero__photo"
 						style={`object-position: ${hero.position}`}
 					/>
-					<Image src={flywheel} alt="" width={220} class="pl-burst pl-burst--hero-right" aria-hidden="true" loading="eager" />
 				</div>
-				<Image src={flywheel} alt="" width={220} class="pl-burst pl-burst--hero-left" aria-hidden="true" loading="eager" />
+				<Image src={flywheel} alt="" width={640} class="pl-burst pl-burst--hero-left" aria-hidden="true" loading="eager" />
 			</div>
 
 			<div class="pl-wrap pl-statement">
@@ -215,7 +214,7 @@ const structuredData = {
 		flex-wrap: wrap;
 		align-items: stretch;
 		gap: 2.5rem clamp(2rem, 3vw, 2.5rem);
-		padding-top: calc(var(--header-height) + clamp(0.5rem, 2vw, 1.5rem));
+		padding-top: calc(var(--header-height) + clamp(1.5rem, 4vw, 3.5rem));
 	}
 
 	.pl-hero__card {
@@ -226,7 +225,7 @@ const structuredData = {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 3.2vw, 2.25rem);
+		padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1.5rem, 3.2vw, 2.25rem);
 		border-radius: var(--pl-radius) 7rem var(--pl-radius) var(--pl-radius);
 		corner-shape: round bevel round round;
 	}
@@ -264,21 +263,17 @@ const structuredData = {
 
 	.pl-hero__photo {
 		height: 100%;
-		min-height: clamp(18rem, 36vw, 31rem);
+		min-height: clamp(16rem, 27vw, 23rem);
 	}
 
 	/* Flywheels: always upright (the green arrow points right), hanging off the page edge. */
-	.pl-burst--hero-right {
-		top: clamp(-3rem, -3vw, -1.75rem);
-		right: calc(-1 * var(--pl-edge) - clamp(1.5rem, 2.5vw, 2.5rem));
-		width: clamp(6.5rem, 13vw, 11rem);
-	}
-
 	.pl-burst--hero-left {
+		--size: clamp(22rem, 36vw, 32rem);
 		z-index: 0;
-		left: calc(-1 * var(--pl-edge) - clamp(2rem, 3vw, 3rem));
-		bottom: clamp(-7rem, -7vw, -4.5rem);
-		width: clamp(7rem, 13vw, 11rem);
+		/* Mostly off the left edge: only the right third shows. */
+		left: calc(-1 * var(--pl-edge) - var(--size) * 0.68);
+		bottom: calc(var(--size) * -0.55);
+		width: var(--size);
 		opacity: 0.6;
 	}
 
@@ -332,7 +327,6 @@ const structuredData = {
 		align-items: center;
 		gap: 2.5rem clamp(2.5rem, 5vw, 4rem);
 		padding-top: clamp(1.5rem, 3vw, 2.5rem);
-		border-top: 1px solid rgb(236 246 242 / 0.06);
 	}
 
 	.pl-about__photo {
