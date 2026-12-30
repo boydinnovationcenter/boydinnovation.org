@@ -171,12 +171,12 @@ import SocialIcon from './SocialIcon.astro';
 
 	@media (min-width: 48rem) {
 		.site-footer {
-			grid-template-columns: 1fr auto;
+			grid-template-columns: minmax(0, 1fr) auto;
 			gap: var(--space-5);
 		}
 
 		.site-footer__nav {
-			grid-template-columns: repeat(3, max-content);
+			grid-template-columns: repeat(3, minmax(0, max-content));
 			gap: var(--space-4);
 		}
 
