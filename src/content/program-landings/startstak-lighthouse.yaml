@@ -32,17 +32,13 @@ highlights:
   - "Refine your idea"
   - "Establish initial customer"
 
-# The workshop option, then "What you'll do".
+# The paragraphs beside the second photo (drafted by Claude from the copy doc's
+# facts, approved by Kennedy 2026-12-30).
 about:
   paragraphs:
-    - "Still working out the idea? Start with the Idea to Direction Workshop, which is four one-hour sessions over four days."
-    - "**In the workshop,** you’ll test your idea with experienced operators, define the problem, and choose a first customer to focus on."
-    - "**In The Lighthouse cohort,** you’ll build your plan in four parts:"
-  items:
-    - "**Your company:** why it exists and where you want it to go."
-    - "**Your market:** the problem, your customers, and your competition."
-    - "**Your fit:** what people say when you ask them about the idea, and what you need to change."
-    - "**Your business:** pricing, sales, operations, finances, and risks. StartStak’s experts work on this part with you."
+    - "Many founders have an idea they believe in but haven’t yet worked through the market, pricing, operations and finances that turn it into a business. The Lighthouse gives founders a structured path from idea to plan, so the decisions behind their company are written down, tested and understood."
+    - "Over 10 weeks, a cohort of up to 10 founders works through StartStak’s planning platform in four parts: their company, their market, their fit with customers, and the business itself (pricing, sales, operations, finances and risks). Weekly virtual sessions and support from StartStak’s experts help founders check their work and keep moving between sessions."
+    - "Founders still shaping their idea can start with the Idea to Direction Workshop: four one-hour sessions over four days to define the problem and choose a first customer. Cohort participants leave with a finished business plan, including market research and a financial model, that they understand well enough to explain to advisors, partners and investors."
   image: ../../assets/images/deep-dive/strip-2-participants.jpg
   alt: "Founders talking during a session at the Boyd Innovation Center"
   position: "50% 50%"
