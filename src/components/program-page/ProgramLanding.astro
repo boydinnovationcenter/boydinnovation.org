@@ -157,28 +157,30 @@ const structuredData = faq?.length
 		</section>
 
 		<section class="pl-wrap pl-outcomes" aria-labelledby="outcomes-heading">
-			<h2 id="outcomes-heading" class="pl-h2">{outcomes.heading}</h2>
 			<div class="pl-outcomes__grid">
-				<ul class="pl-outcomes__list" role="list">
-					{outcomes.items.map((t) =>
-						typeof t === 'string' ? (
-							<li>
-								<span set:html={md(t)} />
-							</li>
-						) : (
-							<li>
-								<div>
-									<span set:html={md(t.text)} />
-									<ul class="pl-sublist" role="list">
-										{t.items.map((i) => (
-											<li set:html={md(i)} />
-										))}
-									</ul>
-								</div>
-							</li>
-						),
-					)}
-				</ul>
+				<div class="pl-outcomes__text">
+					<h2 id="outcomes-heading" class="pl-h2">{outcomes.heading}</h2>
+					<ul class="pl-outcomes__list" role="list">
+						{outcomes.items.map((t) =>
+							typeof t === 'string' ? (
+								<li>
+									<span set:html={md(t)} />
+								</li>
+							) : (
+								<li>
+									<div>
+										<span set:html={md(t.text)} />
+										<ul class="pl-sublist" role="list">
+											{t.items.map((i) => (
+												<li set:html={md(i)} />
+											))}
+										</ul>
+									</div>
+								</li>
+							),
+						)}
+					</ul>
+				</div>
 				<div class="pl-outcomes__media">
 					<Image
 						src={outcomes.image}
@@ -527,12 +529,17 @@ const structuredData = faq?.length
 		padding-top: clamp(4rem, 8vw, 6.5rem);
 	}
 
+	/* Heading and checklist sit together, centered beside the photo. */
 	.pl-outcomes__grid {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 3rem clamp(3rem, 8vw, 8rem);
-		margin-top: clamp(1.5rem, 3vw, 2.25rem);
+		gap: 2.5rem clamp(2.5rem, 6vw, 5rem);
+	}
+
+	.pl-outcomes__text {
+		flex: 1 1 20rem;
+		min-width: 0;
 	}
 
 	/* A checklist: green checks, no dividers or ">" markers, so it doesn't
@@ -540,9 +547,7 @@ const structuredData = faq?.length
 	.pl-outcomes__list {
 		display: grid;
 		gap: 1.25rem;
-		flex: 1 1 20rem;
-		min-width: 0;
-		margin: 0;
+		margin: clamp(1.5rem, 3vw, 2rem) 0 0;
 		padding: 0;
 		list-style: none;
 	}
