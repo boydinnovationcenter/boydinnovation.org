@@ -87,7 +87,7 @@ programs:
             - "**Kicks off February 8. A 10-week program for 10 founders selected from the workshop.**"
             - "Build a full business plan using The Lighthouse, StartStak’s business-planning platform, with hands-on support from experienced operators. Work through the research, questions, and decisions that connect your idea to a real business you understand."
           actions:
-            - { label: "LEARN MORE", href: "https://startstak.ai/" }
+            - { label: "LEARN MORE", href: /startstak-lighthouse }
 
     - id: traction
       name: "Traction"
@@ -100,7 +100,7 @@ programs:
             - "The most successful startups don’t begin with the product — they begin with the customer. Customer Discovery Labs is a 6-week cohort program that helps early-stage founders validate their ideas, test assumptions, and build a business model rooted in real customer needs."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
-            - { label: "LEARN MORE", href: "https://www.innovatecharlotte.org/customer-discovery-labs" }
+            - { label: "LEARN MORE", href: /customer-discovery-labs }
         - title: "Founder Jams"
           badge: "SPRING 2027"
           description:
@@ -108,7 +108,7 @@ programs:
             - "Put AI tools in your hands to tackle customer acquisition head-on. Working alongside growth marketers, sales leaders, and AI practitioners, you will use Claude and purpose-built AI skills packs to research markets, generate campaigns, build landing pages, and validate strategies, all in a single day."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
-            - { label: "LEARN MORE", href: "https://www.innovatecharlotte.org/founderjam" }
+            - { label: "LEARN MORE", href: /founder-jams }
 
   recurring:
     eyebrow: "MEMBERS ONLY"

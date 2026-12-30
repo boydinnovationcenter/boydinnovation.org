@@ -778,7 +778,9 @@ The same audit flagged "heading levels skipped", "images missing alt text" and "
 - Draft pages (`draft: true`) are noindex and left out of the sitemap (filter in astro.config.mjs).
 - Photos are existing site photos (Startup Sprint strip 2 and 4, About community, Space main space) standing in until program photos exist. New asset: `src/assets/images/program-pages/glow.jpg` (background from the template canvas).
 - Checked at 1440, 1024, 768, 375 and 320: one h1, no skipped heading levels, no sideways scrolling.
-- Before publishing: everything in the copy doc's "Confirm before publishing" table, and point the Programs page "Learn more" buttons at these pages (they go to partner sites today).
+- Before publishing: everything in the copy doc's "Confirm before publishing" table, and set `draft: false` in each page's file.
+- **Programs page links (on this branch):** the LEARN MORE buttons on the Customer Discovery Labs, Founder Jams and StartStak Lighthouse cards now go to /customer-discovery-labs, /founder-jams and /startstak-lighthouse (were innovatecharlotte.org and startstak.ai). Idea to Direction Workshop still links to startstak.ai (it has no page). Because this change is on the branch, the links go live with the pages.
+- **Copy that disagrees between the Programs cards and the new pages (for Sam):** Customer Discovery Labs card says "6-week cohort", the page says "approximately nine weeks"; StartStak Lighthouse card says "Kicks off February 8" and "10 founders selected from the workshop", the page says Spring 2027 and "up to 10 founders"; the Founder Jams card names Claude and Lovable, the page doesn't.
 
 - **Dark "glass" template (2026-12-30):** Kennedy sent a dark mockup for Customer Discovery Labs with new copy; /customer-discovery-labs now uses it (`src/components/program-page/ProgramLanding.astro`, copy in `src/content/program-landings/customer-discovery-labs.yaml`, typed word for word from the mockup). Kennedy approved it as the template; Founder Jams and The Lighthouse are to move to it. Changes from the mockup, all at Kennedy's direction unless noted:
   - Headline typo "Customer Discover Labs" fixed to "Discovery" (mine).

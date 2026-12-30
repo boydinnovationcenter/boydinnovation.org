@@ -78,7 +78,7 @@ const structuredData = faq?.length
 							label={hero.apply.label}
 							hubspotCta={hero.apply.hubspotCta}
 							href={hero.apply.href}
-							srContext={`for ${hero.name}`}
+							srContext={/^apply( now)?$/i.test(hero.apply.label) ? `for ${hero.name}` : undefined}
 							class="pl-btn"
 						/>
 						<CtaButton label={hero.secondary.label} href={hero.secondary.href} variant="glass" class="pl-btn" />
