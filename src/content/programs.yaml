@@ -80,12 +80,6 @@ programs:
             - "Build a full business plan using The Lighthouse, StartStak’s business-planning platform, with hands-on support from experienced operators. Work through the research, questions, and decisions that connect your idea to a real business you understand."
           actions:
             - { label: "LEARN MORE", href: /startstak-lighthouse }
-
-    - id: traction
-      name: "Traction"
-      tagline: "Early Revenue"
-      color: black
-      programs:
         - title: "Customer Discovery Labs"
           badge: "SPRING 2027"
           description:
@@ -93,6 +87,12 @@ programs:
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
             - { label: "LEARN MORE", href: /customer-discovery-labs }
+
+    - id: traction
+      name: "Traction"
+      tagline: "Early Revenue"
+      color: black
+      programs:
         - title: "Founder Jams"
           badge: "SPRING 2027"
           description:
