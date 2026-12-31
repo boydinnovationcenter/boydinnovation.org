@@ -58,6 +58,7 @@ programs:
           description:
             - "Startup Sprint is a fast-paced, 24-hour event where aspiring entrepreneurs, developers, designers, and innovators come together to experience what it takes to build a startup."
           actions:
+            - { label: "APPLY", hubspotCta: programInterest }
             - { label: "LEARN MORE", href: /startup-sprint }
         - title: "SPARK803 Cohort"
           badge: "SPRING 2027"
@@ -65,7 +66,7 @@ programs:
             - "A 10-week, in-person cohort that takes your business idea to MVP."
             - "Have a brilliant new business idea? SPARK803’s inaugural cohort gives you exclusive access to specialized resources, expert guidance, and a community of innovators."
           actions:
-            - { label: "APPLY", href: "https://www.spark803.com/apply" }
+            - { label: "APPLY", hubspotCta: programInterest }
             - { label: "LEARN MORE", href: "https://www.spark803.com/" }
 
     - id: launch
@@ -79,6 +80,7 @@ programs:
             - "**A 10-week program for 10 founders.**"
             - "Build a full business plan using The Lighthouse, StartStak’s business-planning platform, with hands-on support from experienced operators. Work through the research, questions, and decisions that connect your idea to a real business you understand."
           actions:
+            - { label: "APPLY", hubspotCta: programInterest }
             - { label: "LEARN MORE", href: /startstak-lighthouse }
         - title: "Customer Discovery Labs"
           badge: "SPRING 2027"

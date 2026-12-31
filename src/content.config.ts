@@ -764,7 +764,7 @@ const programLandings = defineCollection({
 				/** Which part of the photo stays in view when it's cropped, e.g. "50% 40%". */
 				position: z.string().default('50% 50%'),
 				/** Green button. `hubspotCta` opens a HubSpot pop-up; otherwise `href` is a link. */
-				apply: z.object({ label: z.string(), hubspotCta: z.string().optional(), href: z.string().optional() }),
+				apply: z.object({ label: z.string(), hubspotCta: hubspotCtaName.optional(), href: z.string().optional() }),
 				/** Second button (frosted glass), a link. Use "#audience" to jump to the who-it's-for boxes. */
 				secondary: link,
 			}),

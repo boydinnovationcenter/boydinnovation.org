@@ -10,7 +10,7 @@
 import { getImage, Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import glowBg from '../../assets/images/program-pages/glow-bg.jpg';
-import { site } from '../../config/site';
+import { site, tracking } from '../../config/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { inlineMarkdown as md } from '../../lib/inline-markdown';
 import CtaButton from '../CtaButton.astro';
@@ -76,7 +76,7 @@ const structuredData = faq?.length
 					<div class="pl-actions">
 						<CtaButton
 							label={hero.apply.label}
-							hubspotCta={hero.apply.hubspotCta}
+							hubspotCta={hero.apply.hubspotCta && tracking.hubspotCtas[hero.apply.hubspotCta]}
 							href={hero.apply.href}
 							srContext={/^apply( now)?$/i.test(hero.apply.label) ? `for ${hero.name}` : undefined}
 							class="pl-btn"
