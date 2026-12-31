@@ -5,7 +5,7 @@
 # cohort founders are chosen, workshop deadline/format and cohort schedule, StartStak
 # Academy access, cost, partner credit wording. The live Programs page card still
 # says the cohort kicks off February 8.
-# Photos: site stand-ins until program photos exist.
+# Photos: the hero and "What you'll leave with" photos are Kennedy's; the waving photo is a site stand-in.
 
 draft: true
 
@@ -17,9 +17,9 @@ hero:
   eyebrow: "Spring 2027"
   name: "The Lighthouse by StartStak"
   intro: "Build a full business plan using The Lighthouse, StartStak’s business-planning platform, with hands-on support from experienced operators. Work through the research, questions, and decisions that connect your idea to a real business you understand."
-  image: ../../assets/images/space/strip-4-main-space.jpg
-  alt: "The long wood table and glass offices in the Boyd Innovation Center coworking space"
-  position: "50% 50%"
+  image: ../../assets/images/program-pages/lh-networking.jpg
+  alt: "Founders and mentors talking in small groups under the string lights and wood trusses at the Boyd Innovation Center"
+  position: "50% 45%"
   apply: { label: "Apply Now", hubspotCta: programInterest }
   # Second button (glass). "#audience" jumps down to the "Who should apply" boxes.
   secondary: { label: "Who it’s for", href: "#audience" }
@@ -59,6 +59,6 @@ outcomes:
         - "A finished business plan, with your market research and financial model"
         - "A list of the risks to watch and the resources you’ll need"
         - "A plan you understand well enough to explain to advisors, partners, and investors"
-  image: ../../assets/images/deep-dive/strip-5-session.jpg
-  alt: "Founders in a working session at the Boyd Innovation Center"
-  position: "50% 50%"
+  image: ../../assets/images/program-pages/lh-table.jpg
+  alt: "Four people talk around a table in a meeting room, seen through a doorway"
+  position: "62% 50%"
