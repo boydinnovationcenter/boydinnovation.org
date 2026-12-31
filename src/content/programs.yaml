@@ -83,7 +83,7 @@ programs:
         - title: "Customer Discovery Labs"
           badge: "SPRING 2027"
           description:
-            - "The most successful startups don’t begin with the product — they begin with the customer. Customer Discovery Labs is a 6-week cohort program that helps early-stage founders validate their ideas, test assumptions, and build a business model rooted in real customer needs."
+            - "The most successful startups don’t begin with the product — they begin with the customer. Customer Discovery Labs is an approximately nine-week cohort program that helps early-stage founders validate their ideas, test assumptions, and build a business model rooted in real customer needs."
           actions:
             - { label: "APPLY", hubspotCta: programInterest }
             - { label: "LEARN MORE", href: /customer-discovery-labs }
